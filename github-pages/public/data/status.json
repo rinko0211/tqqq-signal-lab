@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T11:03:05.421Z",
-  "actionRunId": "46632581920",
+  "generatedAt": "2026-12-01T22:59:42.609Z",
+  "actionRunId": "46765355863",
   "actionStatus": "success",
   "marketDataDate": "2026-11-30",
   "signalDate": "2026-11-30",
@@ -12,18 +12,13 @@
   "jsonValid": true,
   "pwaExpected": true,
   "paperHistoryValid": true,
-  "state": "latest",
+  "state": "provider_pending",
   "catchup": {
-    "priorDataDate": "2026-11-25",
-    "processedDates": [
-      "2026-11-27",
-      "2026-11-30"
-    ],
-    "observationOnlyDates": [
-      "2026-11-27"
-    ],
+    "priorDataDate": "2026-11-30",
+    "processedDates": [],
+    "observationOnlyDates": [],
     "displayedSignalDate": "2026-11-30"
   },
-  "message": "最新データでSignal・Forward台帳を生成済み",
+  "message": "EXTERNAL DATA PENDING：公式データ提供元の共通日足は2026-11-30までです。再取得を継続し、現在シグナルは使用しないでください。",
   "errors": []
 }
