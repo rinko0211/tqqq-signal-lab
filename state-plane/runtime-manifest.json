@@ -4,7 +4,7 @@
   "authoritative": true,
   "writer": "daily-signal",
   "sourceMainSha": "e435227bf2e65f1254bedea4efbf486374e7d6b9",
-  "baseOpsStateSha": "9a181deebf44a9cda46bf248e556f4cfbd7bd5ee",
-  "dataTreeSha256": "a5830beb9d660699215062c5cfdca9b990c66e332134ccb5327fda5f1cbcb79e",
-  "generatedAt": "2026-12-01T23:00:20.766607Z"
+  "baseOpsStateSha": "12151c1b281613d9f0ef3a060d1acab2f368d8e0",
+  "dataTreeSha256": "6bb7404a63cf2e5aab6b56c4276c67b06a4b56019eeda71f226c06ca2bfa2ec4",
+  "generatedAt": "2026-12-02T04:53:04.359355Z"
 }
