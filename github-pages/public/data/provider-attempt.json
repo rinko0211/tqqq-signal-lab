@@ -1,8 +1,8 @@
 {
-  "attemptedAt": "2026-12-03T04:10:27.637Z",
-  "state": "CURRENT",
+  "attemptedAt": "2026-12-03T21:40:43.289Z",
+  "state": "PROVIDER_PENDING",
   "source": "Nasdaq Historical + Cboe VIX History",
-  "priorDataDate": "2026-12-01",
+  "priorDataDate": "2026-12-02",
   "commonDataDate": "2026-12-02",
   "latestDates": {
     "TQQQ": "2026-12-02",
@@ -10,12 +10,10 @@
     "SPY": "2026-12-02",
     "VIX": "2026-12-02"
   },
-  "missingCompletedSessions": 0,
-  "catchupDates": [
-    "2026-12-02"
-  ],
+  "missingCompletedSessions": 1,
+  "catchupDates": [],
   "observationOnlyDates": [],
   "displayedSignalDate": "2026-12-02",
-  "message": "公式データは2026-12-02まで揃っています。",
+  "message": "EXTERNAL DATA PENDING：公式データ提供元の共通日足は2026-12-02までです。再取得を継続し、現在シグナルは使用しないでください。",
   "errors": []
 }
