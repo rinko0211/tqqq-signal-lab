@@ -1,24 +1,26 @@
 {
-  "generatedAt": "2026-12-03T21:40:43.289Z",
-  "actionRunId": "47209102669",
+  "generatedAt": "2026-12-04T02:20:01.659Z",
+  "actionRunId": "47250695662",
   "actionStatus": "success",
-  "marketDataDate": "2026-12-02",
-  "signalDate": "2026-12-02",
-  "lastForwardRecord": "2026-12-02",
-  "forwardRecords": 360,
+  "marketDataDate": "2026-12-03",
+  "signalDate": "2026-12-03",
+  "lastForwardRecord": "2026-12-03",
+  "forwardRecords": 365,
   "forwardPersistent": true,
   "buildVersion": "e435227bf2e6",
   "dataSource": "Nasdaq Historical + Cboe VIX History",
   "jsonValid": true,
   "pwaExpected": true,
   "paperHistoryValid": true,
-  "state": "provider_pending",
+  "state": "latest",
   "catchup": {
     "priorDataDate": "2026-12-02",
-    "processedDates": [],
+    "processedDates": [
+      "2026-12-03"
+    ],
     "observationOnlyDates": [],
-    "displayedSignalDate": "2026-12-02"
+    "displayedSignalDate": "2026-12-03"
   },
-  "message": "EXTERNAL DATA PENDING：公式データ提供元の共通日足は2026-12-02までです。再取得を継続し、現在シグナルは使用しないでください。",
+  "message": "最新データでSignal・Forward台帳を生成済み",
   "errors": []
 }
