@@ -4,7 +4,7 @@
   "authoritative": true,
   "writer": "lifecycle-review",
   "sourceMainSha": "e435227bf2e65f1254bedea4efbf486374e7d6b9",
-  "baseOpsStateSha": "07664b04376087a0f47c0f3c090999975b2f2bd0",
-  "dataTreeSha256": "d808aa4ae2b0c30d137353cad1501dd8e063c166b8a130c47a79b1c76002906b",
-  "generatedAt": "2026-12-06T08:55:20.704978Z"
+  "baseOpsStateSha": "70452a1b45dd3bdc2eb721e4e6e1fe677883e23c",
+  "dataTreeSha256": "5b2d194a60a9577d035d758d97d329e9c0a4074781456cf2315110f9694eaea6",
+  "generatedAt": "2026-12-07T09:53:01.709470Z"
 }
