@@ -1,21 +1,21 @@
 {
-  "attemptedAt": "2026-12-05T03:43:48.890Z",
+  "attemptedAt": "2026-12-08T07:48:49.343Z",
   "state": "CURRENT",
   "source": "Nasdaq Historical + Cboe VIX History",
-  "priorDataDate": "2026-12-03",
-  "commonDataDate": "2026-12-04",
+  "priorDataDate": "2026-12-04",
+  "commonDataDate": "2026-12-07",
   "latestDates": {
-    "TQQQ": "2026-12-04",
-    "QQQ": "2026-12-04",
-    "SPY": "2026-12-04",
-    "VIX": "2026-12-04"
+    "TQQQ": "2026-12-07",
+    "QQQ": "2026-12-07",
+    "SPY": "2026-12-07",
+    "VIX": "2026-12-07"
   },
   "missingCompletedSessions": 0,
   "catchupDates": [
-    "2026-12-04"
+    "2026-12-07"
   ],
   "observationOnlyDates": [],
-  "displayedSignalDate": "2026-12-04",
-  "message": "公式データは2026-12-04まで揃っています。",
+  "displayedSignalDate": "2026-12-07",
+  "message": "公式データは2026-12-07まで揃っています。",
   "errors": []
 }

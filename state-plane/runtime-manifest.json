@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "mode": "OPS_STATE_AUTHORITATIVE",
   "authoritative": true,
-  "writer": "lifecycle-review",
+  "writer": "daily-signal",
   "sourceMainSha": "e435227bf2e65f1254bedea4efbf486374e7d6b9",
-  "baseOpsStateSha": "70452a1b45dd3bdc2eb721e4e6e1fe677883e23c",
-  "dataTreeSha256": "5b2d194a60a9577d035d758d97d329e9c0a4074781456cf2315110f9694eaea6",
-  "generatedAt": "2026-12-07T09:53:01.709470Z"
+  "baseOpsStateSha": "39274e57f3bcd424e46c2394515fb5471bded038",
+  "dataTreeSha256": "16d7d93f355df4d59a572871aad2ec3a1e3b82f465a2d0c91d94a2de78c8e309",
+  "generatedAt": "2026-12-08T07:49:28.849842Z"
 }
