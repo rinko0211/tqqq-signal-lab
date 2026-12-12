@@ -1,6 +1,6 @@
 {
   "source": "Nasdaq Historical + Cboe VIX History",
-  "retrievedAt": "2026-12-12T00:43:43.188Z",
+  "retrievedAt": "2026-12-12T03:31:23.576Z",
   "series": {
     "TQQQ": [
       {
@@ -22619,6 +22619,15 @@
         "close": 44.38,
         "adjClose": 44.38,
         "volume": 156840900
+      },
+      {
+        "date": "2026-12-11",
+        "open": 44.505,
+        "high": 46.935,
+        "low": 44.0801,
+        "close": 45.92,
+        "adjClose": 45.92,
+        "volume": 95405550
       }
     ],
     "QQQ": [
@@ -45238,6 +45247,15 @@
         "close": 632.6,
         "adjClose": 632.6,
         "volume": 58733390
+      },
+      {
+        "date": "2026-12-11",
+        "open": 633.645,
+        "high": 645.28,
+        "low": 631.675,
+        "close": 640.57,
+        "adjClose": 640.57,
+        "volume": 54955570
       }
     ],
     "SPY": [
@@ -67857,6 +67875,15 @@
         "close": 703.5,
         "adjClose": 703.5,
         "volume": 69841450
+      },
+      {
+        "date": "2026-12-11",
+        "open": 702.84,
+        "high": 711.43,
+        "low": 701.79,
+        "close": 705.29,
+        "adjClose": 705.29,
+        "volume": 61188930
       }
     ],
     "VIX": [
@@ -111058,6 +111085,15 @@
         "low": 19.89,
         "close": 26.23,
         "adjClose": 26.23,
+        "volume": 0
+      },
+      {
+        "date": "2026-12-11",
+        "open": 27.37,
+        "high": 27.95,
+        "low": 22.68,
+        "close": 23.25,
+        "adjClose": 23.25,
         "volume": 0
       }
     ]

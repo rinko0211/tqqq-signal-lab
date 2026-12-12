@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-12T00:43:42.507Z",
-  "dataDate": "2026-12-10",
+  "generatedAt": "2026-12-12T03:31:22.701Z",
+  "dataDate": "2026-12-11",
   "source": "Nasdaq Historical + Cboe VIX History",
   "platformMode": "RESEARCH",
   "assetTicker": "TQQQ",
-  "assetClose": 44.38,
-  "tqqqClose": 44.38,
+  "assetClose": 45.92,
+  "tqqqClose": 45.92,
   "strategy": "Volatility Shield 13%",
   "strategyVersion": "VS13-v1.0",
-  "state": "provider_pending",
+  "state": "latest",
   "signal": {
-    "date": "2026-12-10",
-    "score": 28,
+    "date": "2026-12-11",
+    "score": 30,
     "components": {
       "trend": 70,
-      "momentum": 28.131714413607877,
+      "momentum": 41.618347951154874,
       "volatility": 0,
-      "market": 23.636970259979854
+      "market": 24.155188728840287
     },
     "regime": "レンジ",
     "target": 0,
     "previousTarget": 0,
-    "reason": "レンジ・総合28点のため0%を維持",
+    "reason": "レンジ・総合30点のため0%を維持",
     "nextChange": "総合70点以上が2日中1日かつ上昇レジーム",
     "indicators": {
-      "sma50": 690.7259999999999,
-      "sma200": 685.9547500000002,
-      "rsi": 46.899611205263696,
-      "momentum63": -0.11509623992837958,
-      "realizedVol": 42.68883909955992,
-      "atrPct": 3.0112227772872155,
-      "vix": 26.23
+      "sma50": 688.6967999999998,
+      "sma200": 686.1114000000002,
+      "rsi": 59.337209302325576,
+      "momentum63": -0.09674553709918488,
+      "realizedVol": 42.988039576831824,
+      "atrPct": 3.010395012915963,
+      "vix": 23.25
     },
     "executionDate": "2026-12-14"
   },
