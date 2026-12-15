@@ -1,21 +1,21 @@
 {
-  "attemptedAt": "2026-12-15T16:08:24.869Z",
-  "state": "PROVIDER_PENDING",
+  "attemptedAt": "2026-12-15T20:42:00.944Z",
+  "state": "CURRENT",
   "source": "Nasdaq Historical + Cboe VIX History",
   "priorDataDate": "2026-12-11",
-  "commonDataDate": "2026-12-11",
+  "commonDataDate": "2026-12-14",
   "latestDates": {
-    "TQQQ": null,
-    "QQQ": null,
-    "SPY": null,
-    "VIX": null
+    "TQQQ": "2026-12-14",
+    "QQQ": "2026-12-14",
+    "SPY": "2026-12-14",
+    "VIX": "2026-12-14"
   },
-  "missingCompletedSessions": null,
-  "catchupDates": [],
+  "missingCompletedSessions": 0,
+  "catchupDates": [
+    "2026-12-14"
+  ],
   "observationOnlyDates": [],
-  "displayedSignalDate": "2026-12-11",
-  "message": "EXTERNAL DATA PENDING：公式データ提供元へ接続できません。再取得を継続し、現在シグナルは使用しないでください。",
-  "errors": [
-    "TQQQ: Nasdaq: 公式データ提供元へ接続できません (The operation was aborted due to timeout)"
-  ]
+  "displayedSignalDate": "2026-12-14",
+  "message": "公式データは2026-12-14まで揃っています。",
+  "errors": []
 }
