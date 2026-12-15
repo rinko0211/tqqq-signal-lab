@@ -1,29 +1,30 @@
 {
-  "generatedAt": "2026-12-13T05:11:40.159Z",
-  "status": "success",
+  "generatedAt": "2026-12-15T16:15:59.514Z",
+  "status": "partial",
   "forwardStart": "2026-08-25",
   "latestDates": {
-    "UPRO": "2026-12-11",
-    "SSO": "2026-12-11",
-    "QLD": "2026-12-11",
-    "SPY": "2026-12-11",
-    "QQQ": "2026-12-11",
-    "VIX": "2026-12-11"
+    "SSO": "2026-12-14",
+    "QLD": "2026-12-14",
+    "SPY": "2026-12-14",
+    "QQQ": "2026-12-14",
+    "VIX": "2026-12-14"
   },
   "systems": {
     "UPRO-SPBT-v1.0": {
-      "status": "success",
+      "status": "failed",
       "latestDate": "2026-12-11",
-      "errors": []
+      "errors": [
+        "Unexpected token '<', \"\r\n<html lang\"... is not valid JSON"
+      ]
     },
     "SSO-SPBT-Scaled-v1.0": {
       "status": "success",
-      "latestDate": "2026-12-11",
+      "latestDate": "2026-12-14",
       "errors": []
     },
     "QLD-VS13-Scaled-v1.0": {
       "status": "success",
-      "latestDate": "2026-12-11",
+      "latestDate": "2026-12-14",
       "errors": []
     }
   },
@@ -76,8 +77,8 @@
       "version": "SSO-SPBT-Scaled-v1.0",
       "ticker": "SSO",
       "role": "S&P_LEVERAGE_CONTROL",
-      "observations": 77,
-      "liveObservations": 75,
+      "observations": 78,
+      "liveObservations": 76,
       "missing": 2,
       "executions": 4,
       "actionDays": 4,
@@ -85,14 +86,14 @@
       "totalReturn": -0.0950223664699753,
       "currentDd": -0.12411206785041717,
       "metrics": {
-        "cagr": -0.27874722805577534,
+        "cagr": -0.2757193438697324,
         "totalReturn": -0.09502236646997553,
-        "annualizedVolatility": 0.24564393747430943,
-        "sharpe": -1.2051200228067898,
-        "sortino": -1.5681914730507733,
-        "downsideDeviation": 0.18877186403487406,
+        "annualizedVolatility": 0.2440527684317375,
+        "sharpe": -1.1974261448367902,
+        "sortino": -1.5563118659266304,
+        "downsideDeviation": 0.1877741679145806,
         "maxDd": -0.1446528891723715,
-        "calmar": -1.9270076778322354,
+        "calmar": -1.9060756093241888,
         "winRate": 0,
         "profitFactor": 0,
         "avgWin": 0,
@@ -100,9 +101,9 @@
         "avgHold": 0,
         "medianHold": 0,
         "expectancy": 0,
-        "ulcerIndex": 0.07552036857366848,
-        "exposure": 0.672077922077922,
-        "timeInCash": 0.2987012987012987,
+        "ulcerIndex": 0.07633931614146391,
+        "exposure": 0.6634615384615384,
+        "timeInCash": 0.3076923076923077,
         "recoveryDays": null,
         "maxLossStreak": 0,
         "entries": 0,
@@ -120,8 +121,8 @@
       "version": "QLD-VS13-Scaled-v1.0",
       "ticker": "QLD",
       "role": "NASDAQ_BALANCED_CONTROL",
-      "observations": 77,
-      "liveObservations": 75,
+      "observations": 78,
+      "liveObservations": 76,
       "missing": 2,
       "executions": 5,
       "actionDays": 5,
@@ -129,14 +130,14 @@
       "totalReturn": -0.026816506969562504,
       "currentDd": -0.14202035467079566,
       "metrics": {
-        "cagr": -0.08511905208943027,
+        "cagr": -0.08407500772653453,
         "totalReturn": -0.026816506969561393,
-        "annualizedVolatility": 0.23743435082005399,
-        "sharpe": -0.25742858762190285,
-        "sortino": -0.38913693116227627,
-        "downsideDeviation": 0.15707167500645391,
+        "annualizedVolatility": 0.23588793364063054,
+        "sharpe": -0.25579421666038116,
+        "sortino": -0.3861967392474292,
+        "downsideDeviation": 0.15623842221666998,
         "maxDd": -0.14917415768825437,
-        "calmar": -0.5706018616663678,
+        "calmar": -0.5636030330550639,
         "winRate": 0,
         "profitFactor": 0,
         "avgWin": 0,
@@ -144,9 +145,9 @@
         "avgHold": 0,
         "medianHold": 0,
         "expectancy": 0,
-        "ulcerIndex": 0.0989748068332478,
-        "exposure": 0.5032467532467533,
-        "timeInCash": 0.4935064935064935,
+        "ulcerIndex": 0.09964441491109965,
+        "exposure": 0.4967948717948718,
+        "timeInCash": 0.5,
         "recoveryDays": null,
         "maxLossStreak": 0,
         "entries": 0,
@@ -161,7 +162,9 @@
       "status": "DATA_REVIEW_REQUIRED"
     }
   ],
-  "records": 231,
+  "records": 233,
   "buildVersion": "e435227bf2e6",
-  "errors": []
+  "errors": [
+    "UPRO-SPBT-v1.0: Unexpected token '<', \"\r\n<html lang\"... is not valid JSON"
+  ]
 }
