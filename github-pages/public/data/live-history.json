@@ -1166,5 +1166,20 @@
     "regime": "レンジ",
     "reason": "レンジ・総合28点のため0%を維持",
     "crisis": false
+  },
+  {
+    "date": "2026-12-15",
+    "assetTicker": "TQQQ",
+    "strategyVersion": "VS13-v1.0",
+    "tqqqOpen": 45.19,
+    "tqqqClose": 42.94,
+    "qqqOpen": 637.32,
+    "qqqClose": 626.53,
+    "target": 0,
+    "previousTarget": 0,
+    "score": 22,
+    "regime": "レンジ",
+    "reason": "レンジ・総合22点のため0%を維持",
+    "crisis": false
   }
 ]
