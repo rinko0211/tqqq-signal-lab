@@ -4,7 +4,7 @@
   "authoritative": true,
   "writer": "phase5-forward",
   "sourceMainSha": "e435227bf2e65f1254bedea4efbf486374e7d6b9",
-  "baseOpsStateSha": "56645bd8ca4866abcb1986389091cd472838d24d",
-  "dataTreeSha256": "9865c62e7b6dc314d82df534a394f900e9a89ec726864a61944155fd262d01c3",
-  "generatedAt": "2026-12-16T06:31:22.232476Z"
+  "baseOpsStateSha": "0710e4a2755ff3ce38e65af8a232eb29efe16f1d",
+  "dataTreeSha256": "34991d4830a708f1b8c1df6b59887e9a0de17252353b69043217fe4b685b91bd",
+  "generatedAt": "2026-12-16T09:58:51.352356Z"
 }
