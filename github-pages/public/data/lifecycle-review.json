@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-08-26T01:46:51.369Z",
-  "updatedAt": "2026-12-18T06:39:30.052Z",
+  "updatedAt": "2026-12-19T06:17:18.921Z",
   "appendOnly": true,
   "schedule": {
     "interim": "2027-02-25",
@@ -10,7 +10,7 @@
   },
   "events": [],
   "current": {
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-19",
     "stage": "ACCUMULATING",
     "systemDecision": "ACCUMULATING",
     "userAction": "NONE",
@@ -24,13 +24,13 @@
         "promotionSelectable": false,
         "promotionMerit": "INCUMBENT",
         "reasons": [
-          "Missing/invalid ratio 2.44% > 1%"
+          "Missing/invalid ratio 2.41% > 1%"
         ],
-        "observations": 80,
-        "liveObservations": 80,
-        "missingRatio": 0.024390243902439025,
+        "observations": 81,
+        "liveObservations": 81,
+        "missingRatio": 0.024096385542168676,
         "executions": 5,
-        "actionDaysPerYear": 15.75,
+        "actionDaysPerYear": 15.555555555555554,
         "regimes": 5,
         "regimeFamilies": [
           "NEUTRAL",
@@ -39,8 +39,8 @@
         ],
         "regimeCoverageOk": true,
         "totalReturn": -0.13297068661894507,
-        "sortino": -1.2805751003943207,
-        "calmar": -1.262404418601049,
+        "sortino": -1.2716932958708216,
+        "calmar": -1.2502543701830429,
         "maxDd": -0.2812005685115596,
         "historicalDd": -0.3816,
         "adverseDdFloor": -0.48160000000000003,
@@ -56,14 +56,14 @@
         "promotionSelectable": false,
         "promotionMerit": "MIXED",
         "reasons": [
-          "Missing/invalid ratio 3.75% > 1%",
+          "Missing/invalid ratio 3.70% > 1%",
           "Candidate and incumbent trade off at least one clean common-period Pareto dimension; human judgment is required"
         ],
-        "observations": 80,
-        "liveObservations": 77,
-        "missingRatio": 0.0375,
+        "observations": 81,
+        "liveObservations": 78,
+        "missingRatio": 0.037037037037037035,
         "executions": 4,
-        "actionDaysPerYear": 13.09090909090909,
+        "actionDaysPerYear": 12.923076923076923,
         "regimes": 4,
         "regimeFamilies": [
           "NEUTRAL",
@@ -72,13 +72,13 @@
         ],
         "regimeCoverageOk": true,
         "totalReturn": -0.1478269545287566,
-        "sortino": -1.5657135192699365,
-        "calmar": -1.8461046472380285,
+        "sortino": -1.5543646283121895,
+        "calmar": -1.828520585413951,
         "maxDd": -0.21441107461558173,
         "historicalDd": -0.3457,
         "adverseDdFloor": -0.4457,
         "evidence": "LOW",
-        "paretoCommonDays": 80,
+        "paretoCommonDays": 81,
         "decision": "CONTINUE_FORWARD"
       },
       {
@@ -89,14 +89,14 @@
         "promotionSelectable": false,
         "promotionMerit": "MIXED",
         "reasons": [
-          "Missing/invalid ratio 2.50% > 1%",
+          "Missing/invalid ratio 2.47% > 1%",
           "Candidate and incumbent trade off at least one clean common-period Pareto dimension; human judgment is required"
         ],
-        "observations": 80,
-        "liveObservations": 78,
-        "missingRatio": 0.025,
+        "observations": 81,
+        "liveObservations": 79,
+        "missingRatio": 0.024691358024691357,
         "executions": 4,
-        "actionDaysPerYear": 12.923076923076923,
+        "actionDaysPerYear": 12.759493670886076,
         "regimes": 4,
         "regimeFamilies": [
           "NEUTRAL",
@@ -105,13 +105,13 @@
         ],
         "regimeCoverageOk": true,
         "totalReturn": -0.0950223664699753,
-        "sortino": -1.5333423924958622,
-        "calmar": -1.8655336624672552,
+        "sortino": -1.522233354824911,
+        "calmar": -1.8458965511928485,
         "maxDd": -0.1446528891723715,
         "historicalDd": -0.2416,
         "adverseDdFloor": -0.3416,
         "evidence": "LOW",
-        "paretoCommonDays": 80,
+        "paretoCommonDays": 81,
         "decision": "CONTINUE_FORWARD"
       },
       {
@@ -122,14 +122,14 @@
         "promotionSelectable": false,
         "promotionMerit": "MIXED",
         "reasons": [
-          "Missing/invalid ratio 2.50% > 1%",
+          "Missing/invalid ratio 2.47% > 1%",
           "Candidate and incumbent trade off at least one clean common-period Pareto dimension; human judgment is required"
         ],
-        "observations": 80,
-        "liveObservations": 78,
-        "missingRatio": 0.025,
+        "observations": 81,
+        "liveObservations": 79,
+        "missingRatio": 0.024691358024691357,
         "executions": 5,
-        "actionDaysPerYear": 16.153846153846153,
+        "actionDaysPerYear": 15.949367088607595,
         "regimes": 5,
         "regimeFamilies": [
           "NEUTRAL",
@@ -138,13 +138,13 @@
         ],
         "regimeCoverageOk": true,
         "totalReturn": -0.026816506969562504,
-        "sortino": -0.3805113164538305,
-        "calmar": -0.5501077943704882,
+        "sortino": -0.3777613647614802,
+        "calmar": -0.5435995119679206,
         "maxDd": -0.14917415768825437,
         "historicalDd": -0.2705,
         "adverseDdFloor": -0.37050000000000005,
         "evidence": "LOW",
-        "paretoCommonDays": 80,
+        "paretoCommonDays": 81,
         "decision": "CONTINUE_FORWARD"
       }
     ],
