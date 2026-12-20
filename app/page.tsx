@@ -1430,7 +1430,7 @@ function SystemStatusView({status,providerAttempt,latestDate,history,forward}:{s
       <Metric label="Forward最終日" value={status?.lastForwardRecord||forward?.records.at(-1)?.marketDataDate||"—"}/>
       <Metric label="Build version" value={status?.buildVersion||"—"}/>
       <Metric label="Data source" value={status?.dataSource||"—"}/>
-      <Metric label="最終正常取得" value={providerAttempt?.lastSuccessfulAt||status?.generatedAt||"—"}/>
+      <Metric label="最終正常取得" value={providerAttempt?.lastSuccessfulAt??(providerAttempt?.state==="CURRENT"?status?.generatedAt:"未確認")??"—"}/>
       <Metric label="今回の期待市場日" value={providerAttempt?.expectedCompletedSession||"—"}/>
       <Metric label="連続取得失敗" value={String(providerAttempt?.consecutiveFailures??0)}/>
       <Metric label="取得ハートビート" value={providerAttempt?.lastHeartbeat||providerAttempt?.attemptedAt||"—"}/>

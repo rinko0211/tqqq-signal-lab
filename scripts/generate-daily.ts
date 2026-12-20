@@ -28,13 +28,13 @@ const priorForward=await readRequiredJson<ForwardLedger>("forward-ledger.json");
 const production=await readRequiredJson<ProductionConfig>("production-config.json");
 if(priorForward.schemaVersion!==1||priorForward.appendOnly!==true)throw Error("STATE-002: Forward ledger authority is invalid");if(!Array.isArray(history))throw Error("STATE-003: live history is invalid");assertProductionConfigIntegrity(production);
 
-let priorAttempt:{consecutiveFailures?:number}|null=null;
+let priorAttempt:{state?:string;consecutiveFailures?:number;lastSuccessfulAt?:string|null;lastSuccessfulMarketDate?:string|null}|null=null;
 try{priorAttempt=JSON.parse(await readFile(new URL("provider-attempt.json",root),"utf8"))}catch{}
 const attemptHealth=(ok:boolean)=>{
  const expected=latestExpectedSession(generatedAt),open=nextOpenTimestamp(nextNyseSession(expected));
  return {lastHeartbeat:generatedAt,lastAttemptAt:generatedAt,
-  lastSuccessfulMarketDate:ok?expected:priorSignal.dataDate??null,
-  lastSuccessfulAt:ok?generatedAt:priorSignal.generatedAt??null,
+  lastSuccessfulMarketDate:ok?expected:priorAttempt?.lastSuccessfulMarketDate??(priorAttempt?.state==="CURRENT"?priorSignal.dataDate??null:null),
+  lastSuccessfulAt:ok?generatedAt:priorAttempt?.lastSuccessfulAt??(priorAttempt?.state==="CURRENT"?priorSignal.generatedAt??null:null),
   consecutiveFailures:ok?0:(priorAttempt?.consecutiveFailures??0)+1,
   expectedCompletedSession:expected,nextOpenAt:open,
   secondsToNextOpen:Math.max(0,(Date.parse(open)-Date.parse(generatedAt))/1000)};

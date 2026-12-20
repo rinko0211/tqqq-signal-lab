@@ -41,5 +41,7 @@ export async function notifyGold50({sha,token,fetcher=fetch}){
  }
  throw Error(code);
 }
-if(import.meta.url===new URL('file://'+process.argv[1]).href)
+if(import.meta.url===new URL('file://'+process.argv[1]).href){
+ console.log(JSON.stringify({notificationConfigured:Boolean(process.env.GOLD50_DISPATCH_TOKEN)}));
  console.log(JSON.stringify(await notifyGold50({sha:process.env.PERSISTED_STATE_SHA,token:process.env.GOLD50_DISPATCH_TOKEN})));
+}
