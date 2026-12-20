@@ -1,5 +1,11 @@
 name: Forward Observation Watchdog
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/forward-watchdog.yml'
+      - 'scripts/forward-watchdog.mjs'
+      - 'lib/forward-watchdog.mjs'
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
