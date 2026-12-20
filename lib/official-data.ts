@@ -1,5 +1,8 @@
 import {requestText,delay} from "./resilient-http.mjs";
 import {dailyBarIsComplete,isNyseSession,nyClock} from "./market-calendar.ts";
+// Canonical link published by Cboe VIX historical-data page (verified 2026-12-21).
+export const CBOE_VIX_HISTORY_URL="https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv";
+
 type Bar = {
   date: string;
   open: number;
@@ -97,7 +100,7 @@ async function fetchVix() {
  return publishedSeries(async()=>{
   const response = await officialFetch(
     "VIX: Cboe",
-    "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    CBOE_VIX_HISTORY_URL,
     { "User-Agent": "TQQQ-Signal-Lab/3.0" },"csv",
   );
   const csv = await response.text();

@@ -52,3 +52,16 @@ test('post-persistence notification contains exact SHA/date; acknowledged delive
  ack=true;sent=null;assert.equal((await notifyGold50({sha,token:'fixture',fetcher:f})).state,'ACKNOWLEDGED');assert.equal(sent,null);
  ack=false;assert.equal((await notifyGold50({sha,token:'',fetcher:f})).state,'CROSS_REPO_TOKEN_NOT_CONFIGURED');
 });
+test('VIX uses the canonical Cboe-published CSV endpoint without accepting arbitrary redirects',async()=>{
+ const {CBOE_VIX_HISTORY_URL}=await import('../lib/official-data.ts');
+ assert.equal(CBOE_VIX_HISTORY_URL,'https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv');
+ const prior=globalThis.fetch;let requests=0;
+ globalThis.fetch=async(url,options)=>{
+  requests++;assert.equal(url,CBOE_VIX_HISTORY_URL);assert.equal(options.redirect,'error');
+  return new Response('DATE,OPEN,HIGH,LOW,CLOSE\n12/18/2026,20,21,19,20\n',{headers:{'content-type':'text/csv'}});
+ };
+ try{
+  const response=await officialFetch('VIX: Cboe',CBOE_VIX_HISTORY_URL,{},'csv');
+  assert.match(await response.text(),/^DATE,OPEN,HIGH,LOW,CLOSE/);assert.equal(requests,1);
+ }finally{globalThis.fetch=prior}
+});
