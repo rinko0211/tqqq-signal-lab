@@ -25,6 +25,7 @@ jobs:
       source_main_sha: ${{ steps.capture.outputs.source_main_sha }}
       base_state_sha: ${{ steps.capture.outputs.base_state_sha }}
       data_sha256: ${{ steps.stage.outputs.data_sha256 }}
+      candidate_artifact: ${{ steps.capture.outputs.candidate_artifact }}
       data_failure: ${{ steps.stage.outputs.data_failure }}
     steps:
       - name: Checkout current main code without write credentials
@@ -47,6 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "source_main_sha=$(git -C source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "candidate_artifact=state-candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
           echo "base_state_sha=$(git -C state rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Overlay authoritative ops-state for generation
         shell: bash
@@ -123,7 +125,7 @@ jobs:
         if: steps.pipeline.outputs.run_pipeline == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: state-candidate
+          name: ${{ steps.capture.outputs.candidate_artifact }}
           path: candidate
           include-hidden-files: true
           if-no-files-found: error
@@ -148,7 +150,7 @@ jobs:
       - name: Download validated state candidate
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: state-candidate
+          name: ${{ needs.generate.outputs.candidate_artifact }}
           path: candidate
       - name: CAS verify and persist state only
         id: persist

@@ -19,3 +19,27 @@ test('new watchdog has no data writer or trading authority and uses main only',a
  assert.match(y,/contents: read/);assert.match(y,/actions: write/);assert.match(y,/persist-credentials: false/);
  assert.doesNotMatch(y,/contents: write|pages: write|id-token: write|git push|approve-production/);
 });
+
+test('recent reruns use run_started_at; a new validated code revision repairs failed health even with coverage',()=>{
+ const now=Date.parse('2026-12-21T00:00:00Z');
+ const input={expected:'2026-12-18',covered:true,healthFailed:true,now,runs:[{status:'completed',created_at:'2026-12-19T00:00:00Z',run_started_at:'2026-12-20T23:59:00Z'}]};
+ assert.equal(recoveryDecision(input).state,'RETRY_COOLDOWN');
+ assert.equal(recoveryDecision({...input,codeChanged:true}).state,'LATEST_FETCH_FAILED');
+ assert.equal(recoveryDecision({...input,codeChanged:true,runs:[{status:'in_progress'}]}).dispatch,false);
+ assert.equal(recoveryDecision({...input,healthFailed:false}).state,'CURRENT');
+ assert.equal(recoveryDecision({...input,runs:[]}).dispatch,true);
+});
+test('rerun artifacts bind the writer and Pages deploy to the producing attempt without deleting history',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const pages=await readFile('.github/workflows/state-plane-deploy.yml','utf8');
+ assert.match(pages,/name=github-pages-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}/);
+ assert.ok(pages.includes('artifact_name: ${{ steps.artifact.outputs.name }}'));
+ assert.ok(pages.includes('artifact_name: ${{ needs.build.outputs.artifact_name }}'));
+ for(const p of ['daily-signal.yml','phase5-forward.yml','lifecycle-review.yml','approve-production.yml']){
+  const y=await readFile('.github/workflows/'+p,'utf8');
+  assert.ok(y.includes('candidate_artifact=state-candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}'));
+  assert.ok(y.includes('name: ${{ steps.capture.outputs.candidate_artifact }}'));
+  assert.ok(y.includes('name: ${{ needs.generate.outputs.candidate_artifact }}'));
+  assert.doesNotMatch(y,/delete-artifact|overwrite: true/);
+ }
+});
