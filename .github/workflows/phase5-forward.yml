@@ -3,6 +3,7 @@ name: Phase 5 Forward Gate
 on:
   schedule:
     - cron: "45 22 * * 1-5"
+    - cron: "45 1,4,7,10 * * 2-6"
     - cron: "15 13 * * 2-6"
   workflow_dispatch:
 

@@ -1,3 +1,5 @@
+import {requestText,delay} from "./resilient-http.mjs";
+import {dailyBarIsComplete,isNyseSession,nyClock} from "./market-calendar.ts";
 type Bar = {
   date: string;
   open: number;
@@ -21,15 +23,33 @@ export class ExternalDataUnavailableError extends Error {
   constructor(message:string,options?:{cause?:unknown}){super(message,options)}
 }
 
-async function officialFetch(label:string,url:string,headers:Record<string,string>){
-  try{
-    const response=await fetch(url,{headers,signal:AbortSignal.timeout(20000)});
-    if(!response.ok)throw new ExternalDataUnavailableError(`${label}: HTTP ${response.status}`);
-    return response;
-  }catch(error){
-    if(error instanceof ExternalDataUnavailableError)throw error;
-    throw new ExternalDataUnavailableError(`${label}: 公式データ提供元へ接続できません (${error instanceof Error?error.message:String(error)})`,{cause:error});
+export async function officialFetch(label:string,url:string,headers:Record<string,string>,kind="json"){
+  const stage=label.replace(/[^A-Za-z0-9]+/g,"_").toUpperCase();
+  try {
+    const bytes=await requestText(fetch,url,{headers,stage,kind});
+    return {text:async()=>bytes,json:async()=>JSON.parse(bytes)};
+  } catch(error) {
+    throw new ExternalDataUnavailableError(error instanceof Error?error.message:stage+"_UNAVAILABLE");
   }
+}
+function expectedSession(now=new Date().toISOString()){
+ let d=nyClock(now).localDate;
+ for(let i=0;i<10;i++){
+  if(isNyseSession(d)&&dailyBarIsComplete(d,now))return d;
+  const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);d=x.toISOString().slice(0,10);
+ }
+ throw Error("CALENDAR_LOOKBACK_EXHAUSTED");
+}
+/** Repeat only a stale/empty series; successful peer requests stay in memory. */
+async function publishedSeries(load:()=>Promise<Bar[]>,minimum:number,label:string){
+ let rows:Bar[]=[];
+ for(let i=0;i<3;i++){
+  rows=await load();
+  if(rows.length>=minimum&&rows.at(-1)!.date>=expectedSession())return rows;
+  if(i<2)await delay(15000);
+ }
+ if(rows.length<minimum)throw new ExternalDataUnavailableError(label+"_INSUFFICIENT_ROWS");
+ return rows; // caller records PROVIDER_PENDING; stale data is never promoted to current
 }
 
 const number = (value: string) => Number(value.replace(/[$,]/g, ""));
@@ -41,6 +61,7 @@ const isoDate = (value: string) => {
 async function fetchNasdaq(symbol: string, fromDate = "2016-01-01", minimumRows = 1500) {
   const today = new Date().toISOString().slice(0, 10);
   const url = `https://api.nasdaq.com/api/quote/${symbol}/historical?assetclass=etf&fromdate=${fromDate}&todate=${today}&limit=10000`;
+  return publishedSeries(async()=>{
   const response = await officialFetch(`${symbol}: Nasdaq`,url,{
       "User-Agent": "Mozilla/5.0 TQQQ-Signal-Lab/3.0",
       Accept: "application/json, text/plain, */*",
@@ -68,16 +89,16 @@ async function fetchNasdaq(symbol: string, fromDate = "2016-01-01", minimumRows 
       ] as Bar[];
     })
     .sort((a, b) => a.date.localeCompare(b.date));
-  if (bars.length < minimumRows)
-    throw new ExternalDataUnavailableError(`${symbol}: Nasdaqデータ件数不足 (${bars.length})`);
   return bars;
+  },minimumRows,symbol+"_NASDAQ");
 }
 
 async function fetchVix() {
+ return publishedSeries(async()=>{
   const response = await officialFetch(
     "VIX: Cboe",
     "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-    { "User-Agent": "TQQQ-Signal-Lab/3.0" },
+    { "User-Agent": "TQQQ-Signal-Lab/3.0" },"csv",
   );
   const csv = await response.text();
   const bars = csv
@@ -102,9 +123,8 @@ async function fetchVix() {
     })
     .filter((bar) => bar.date >= "2008-01-01")
     .sort((a, b) => a.date.localeCompare(b.date));
-  if (bars.length < 1500)
-    throw new ExternalDataUnavailableError(`VIX: Cboeデータ件数不足 (${bars.length})`);
   return bars;
+ },1500,"VIX_CBOE");
 }
 
 export async function fetchOfficialData(includeCross = false) {

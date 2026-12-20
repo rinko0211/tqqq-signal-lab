@@ -1,0 +1,48 @@
+name: Forward Observation Watchdog
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/forward-watchdog.yml'
+      - 'scripts/forward-watchdog.mjs'
+      - 'lib/forward-watchdog.mjs'
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Daily TQQQ Signal', 'Phase 5 Forward Gate']
+    types: [completed]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: forward-watchdog
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ops-state
+          path: state
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22
+      - name: Inspect eight series and recover missing observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types scripts/forward-watchdog.mjs
+      - name: Retry unacknowledged cross-repository notification
+        env:
+          GOLD50_DISPATCH_TOKEN: ${{ secrets.GOLD50_DISPATCH_TOKEN }}
+        run: |
+          export PERSISTED_STATE_SHA="$(git -C state rev-parse HEAD)"
+          node scripts/notify-gold50.mjs

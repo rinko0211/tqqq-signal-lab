@@ -21,9 +21,9 @@ const reAuditProtocol=read("research/final-re-audit-protocol-2026-08-26.md");
 
 const hasSchedule=(s)=>/\n\s*schedule:\s*\n/.test(s);
 
-test("only the three operational workflows are scheduled",()=>{
+test("only operational workflows and the read-only recovery watchdog are scheduled",()=>{
   const scheduled=workflowFiles.filter(name=>hasSchedule(workflow(name)));
-  assert.deepEqual(scheduled,["daily-signal.yml","lifecycle-review.yml","phase5-forward.yml"]);
+  assert.deepEqual(scheduled,["daily-signal.yml","forward-watchdog.yml","lifecycle-review.yml","phase5-forward.yml"]);
 });
 
 test("closed research and legacy workflows remain manual-only",()=>{

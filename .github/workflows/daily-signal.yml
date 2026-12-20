@@ -223,6 +223,27 @@ jobs:
       state_sha: ${{ needs.persist.outputs.state_sha }}
       expected_data_sha256: ${{ needs.generate.outputs.data_sha256 }}
 
+  notify-gold50:
+    needs: [generate, persist]
+    if: needs.persist.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.generate.outputs.source_main_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 22
+      - name: Notify Gold50 only after durable ops-state persistence
+        env:
+          PERSISTED_STATE_SHA: ${{ needs.persist.outputs.state_sha }}
+          GOLD50_DISPATCH_TOKEN: ${{ secrets.GOLD50_DISPATCH_TOKEN }}
+        run: node scripts/notify-gold50.mjs
+
   enforce:
     needs: [generate, persist, deploy]
     if: always() && needs.generate.outputs.run_pipeline == 'true'

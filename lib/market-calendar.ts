@@ -6,6 +6,9 @@ const CLOSE_MINUTES=16*60;
 // a one-session gap remains UPDATE_PENDING for that whole recovery window.
 // Trading authority still fails closed; DELAYED begins at the following open
 // or immediately when two or more completed sessions are missing.
+// Official NYSE 2026–2028 core close calendar (NYSE hours-calendars).
+const EARLY_CLOSES=new Set(["2026-11-27","2026-12-24","2027-11-26","2028-07-03","2028-11-24"]);
+export function sessionCloseMinutes(date:string){return EARLY_CLOSES.has(date)?13*60:CLOSE_MINUTES}
 const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
 // One-off full-market closures are not expressible as recurring holidays.
 // Keep them explicit so a real closure is never misclassified as a missing
@@ -73,16 +76,15 @@ export function nyseExecutionWindow(executionDate:string,now=new Date().toISOStr
 
 /**
  * Daily OHLC bars may be returned by a provider while the current session is
- * still trading. Current/future New York dates are rejected until 16:15 ET.
- * The 15-minute grace is intentionally conservative and also makes scheduled
- * early-close days safe even though their exact 13:00 close is not modeled.
+ * still trading. Current/future New York dates are rejected until the official close plus
+ * 15 minutes. Verified early closes use 13:00 ET; review gates remain at 16:00.
  */
 export function dailyBarIsComplete(barDate:string,now=new Date().toISOString(),graceMinutes=15){
   if(!isValidIsoMarketDate(barDate)||graceMinutes<0||!isNyseSession(barDate))return false;
   const clock=nyClock(now);
   if(barDate<clock.localDate)return true;
   if(barDate>clock.localDate)return false;
-  return clock.minutes>=CLOSE_MINUTES+graceMinutes;
+  return clock.minutes>=sessionCloseMinutes(barDate)+graceMinutes;
 }
 
 export function earliestLegalNyseOpen(signalDate:string,recordedAt:string){
@@ -99,8 +101,8 @@ export function completedNyseSessionsSince(generatedAt:string,now=new Date().toI
   while(d.toISOString().slice(0,10)<=end.localDate&&guard++<4000){
     const date=d.toISOString().slice(0,10);
     if(isNyseSession(date)){
-      const afterGeneration=date>start.localDate||(date===start.localDate&&start.minutes<CLOSE_MINUTES);
-      const completedByNow=date<end.localDate||(date===end.localDate&&end.minutes>=CLOSE_MINUTES);
+      const afterGeneration=date>start.localDate||(date===start.localDate&&start.minutes<sessionCloseMinutes(date));
+      const completedByNow=date<end.localDate||(date===end.localDate&&end.minutes>=sessionCloseMinutes(date));
       if(afterGeneration&&completedByNow)count++;
     }
     d.setUTCDate(d.getUTCDate()+1);
@@ -116,7 +118,7 @@ export function upstreamWorkflowFresh(generatedAt:string|undefined,now=new Date(
 export function marketDataLagSessions(marketDataDate:string|undefined,now=new Date().toISOString()){
   if(!marketDataDate||!isNyseSession(marketDataDate))return Number.POSITIVE_INFINITY;
   const end=nyClock(now);let latest=end.localDate;
-  if(end.minutes<CLOSE_MINUTES||!isNyseSession(latest)){const d=new Date(`${latest}T12:00:00Z`);do d.setUTCDate(d.getUTCDate()-1);while(!isNyseSession(d.toISOString().slice(0,10)));latest=d.toISOString().slice(0,10)}
+  if(end.minutes<sessionCloseMinutes(latest)||!isNyseSession(latest)){const d=new Date(`${latest}T12:00:00Z`);do d.setUTCDate(d.getUTCDate()-1);while(!isNyseSession(d.toISOString().slice(0,10)));latest=d.toISOString().slice(0,10)}
   if(marketDataDate>latest)return Number.POSITIVE_INFINITY;
   if(marketDataDate===latest)return 0;
   let count=0,guard=0;const d=new Date(`${marketDataDate}T12:00:00Z`);
@@ -137,4 +139,19 @@ export function marketDataAvailability(marketDataDate:string|undefined,now=new D
     (clock.localDate===recoveryDeadline&&clock.minutes<OPEN_MINUTES)
   );
   return{state:pending?"UPDATE_PENDING":"DELAYED",lagSessions};
+}
+
+export function latestExpectedSession(now=new Date().toISOString()){
+ let d=nyClock(now).localDate;
+ for(let i=0;i<10;i++){
+  if(dailyBarIsComplete(d,now))return d;
+  const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);d=x.toISOString().slice(0,10);
+ }
+ throw Error("CALENDAR_LOOKBACK_EXHAUSTED");
+}
+export function nextOpenTimestamp(date:string){
+ if(!isNyseSession(date))throw Error("INVALID_SESSION");
+ let ms=Date.parse(date+"T14:30:00Z");
+ const minutes=nyClock(new Date(ms).toISOString()).minutes;
+ ms+=(570-minutes)*60000;return new Date(ms).toISOString();
 }

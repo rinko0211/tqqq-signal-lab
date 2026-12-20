@@ -32,7 +32,7 @@ import {UnifiedForwardBoard} from "./unified-forward-board";
 import {derivePrimaryAction} from "../lib/primary-action";
 
 type RuntimeStatus={generatedAt?:string;actionRunId?:string;actionStatus?:"success"|"failed";marketDataDate?:string;signalDate?:string;lastForwardRecord?:string;forwardRecords?:number;forwardPersistent?:boolean;buildVersion?:string;dataSource?:string;jsonValid?:boolean;pwaExpected?:boolean;paperHistoryValid?:boolean;state?:"latest"|"market_closed"|"market_pending"|"not_updated"|"provider_pending"|"failed";message?:string;errors?:string[];catchup?:{priorDataDate?:string|null;processedDates?:string[];observationOnlyDates?:string[];displayedSignalDate?:string|null}};
-type ProviderAttemptStatus={attemptedAt:string;state:"CURRENT"|"PROVIDER_PENDING"|"FAILED";source:string;priorDataDate:string|null;commonDataDate:string|null;latestDates:Record<string,string|null>;missingCompletedSessions:number|null;catchupDates:string[];observationOnlyDates:string[];displayedSignalDate:string|null;message:string;errors:string[]};
+type ProviderAttemptStatus={lastSuccessfulAt?:string;lastHeartbeat?:string;consecutiveFailures?:number;expectedCompletedSession?:string;nextOpenAt?:string;attemptedAt:string;state:"CURRENT"|"PROVIDER_PENDING"|"FAILED";source:string;priorDataDate:string|null;commonDataDate:string|null;latestDates:Record<string,string|null>;missingCompletedSessions:number|null;catchupDates:string[];observationOnlyDates:string[];displayedSignalDate:string|null;message:string;errors:string[]};
 type SignalShape=Backtest["daily"][number]["signal"];
 type DailySignalFile={generatedAt:string;dataDate:string;source:string;platformMode?:string;assetTicker?:string;assetClose?:number;tqqqClose:number;strategy:string;strategyVersion?:string;state:RuntimeStatus["state"];signal:SignalShape&{executionDate?:string};suggestion:string;validation?:{holdout?:Backtest["metrics"]|null};warnings?:string[]};
 type AnalysisBundle={bt?:Backtest;wf?:ReturnType<typeof walkForward>;rob?:ReturnType<typeof robustness>;research?:ReturnType<typeof researchBundle>;comparison?:ReturnType<typeof oosComparison>;holdout?:ReturnType<typeof holdoutForConfig>;tqqq?:Backtest["metrics"];qqq?:Backtest["metrics"]};
@@ -1420,7 +1420,7 @@ function SystemStatusView({status,providerAttempt,latestDate,history,forward}:{s
   return <>
     <article className={`systemHero ${operational?"ok":"bad"}`}><em>SYSTEM STATUS</em><h2>{operational?(delayed?"System Operational · Data Update Pending":"All Systems Operational"):"確認が必要です"}</h2><p>{delayed?"自動処理は成功しています。データ提供元が新しい日足を返すまで、最後の有効Signalを保持します。":status?.message||"status.jsonをまだ確認できません"}</p></article>
     <section className="statusGrid">
-      <Metric label="GitHub Actions最終結果" value={status?.actionStatus==="success"?"成功":status?.actionStatus==="failed"?"失敗":"未確認"} sub={status?.generatedAt||"—"}/>
+      <Metric label="最終シグナル生成結果" value={status?.actionStatus==="success"?"成功":status?.actionStatus==="failed"?"失敗":"未確認"} sub={status?.generatedAt||"—"}/>
       <Metric label="最新市場データ日" value={status?.marketDataDate||latestDate||"—"}/>
       <Metric label="最新Signal生成日" value={status?.signalDate||"—"}/>
       <Metric label="JSON" value={state(status?.jsonValid)} tone={status?.jsonValid?"good":"bad"}/>
@@ -1430,6 +1430,11 @@ function SystemStatusView({status,providerAttempt,latestDate,history,forward}:{s
       <Metric label="Forward最終日" value={status?.lastForwardRecord||forward?.records.at(-1)?.marketDataDate||"—"}/>
       <Metric label="Build version" value={status?.buildVersion||"—"}/>
       <Metric label="Data source" value={status?.dataSource||"—"}/>
+      <Metric label="最終正常取得" value={providerAttempt?.lastSuccessfulAt??(providerAttempt?.state==="CURRENT"?status?.generatedAt:"未確認")??"—"}/>
+      <Metric label="今回の期待市場日" value={providerAttempt?.expectedCompletedSession||"—"}/>
+      <Metric label="連続取得失敗" value={String(providerAttempt?.consecutiveFailures??0)}/>
+      <Metric label="取得ハートビート" value={providerAttempt?.lastHeartbeat||providerAttempt?.attemptedAt||"—"}/>
+      <Metric label="次の寄り付き" value={providerAttempt?.nextOpenAt||"—"}/>
       <Metric label="最終データ取得試行" value={providerAttempt?.attemptedAt||"—"} sub={providerAttempt?.state||"未確認"}/>
     </section>
     {errorCode&&<article className="issueBlock"><em>ERROR {errorCode}</em><h2>{errorCode==="DATA-001"?"最新市場データを確認できません":errorCode==="ACTION-003"?"GitHub Actionsが失敗しました":errorCode==="FORWARD-001"?"Forward永続台帳を確認できません":errorCode==="PAPER-004"?"Paper Trading履歴を確認できません":errorCode==="PWA-005"?"PWA登録を確認できません":"Signal JSONを確認できません"}</h2><button onClick={copyPrompt}>ChatGPTに相談する内容をコピー</button></article>}
