@@ -1,6 +1,6 @@
 import {readFile,appendFile} from 'node:fs/promises';
 import {latestExpectedSession} from '../lib/market-calendar.ts';
-import {recoveryDecision,dispatchObservation} from '../lib/forward-watchdog.mjs';
+import {recoveryDecision,dispatchObservation,latestRunFailed} from '../lib/forward-watchdog.mjs';
 import {checkedOutSourceSha} from '../lib/source-provenance.mjs';
 import {requestText} from '../lib/resilient-http.mjs';
 const repo='rinko0211/tqqq-signal-lab',now=new Date().toISOString(),expected=latestExpectedSession(now);
@@ -15,7 +15,7 @@ for(const [workflow,ledger,versions,healthFailed,lastAttemptSourceSha] of checks
  const covered=versions.every(v=>ledger.records.some(r=>r.strategyVersion===v&&r.marketDataDate===expected&&r.dataStatus==='VALID'&&r.recordMode==='LIVE'));
  const runs=JSON.parse(await requestText(fetch,`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/runs?per_page=10`,
  {headers:{Authorization:'Bearer '+token},stage:'GITHUB_RUNS'})).workflow_runs;
- const decision=recoveryDecision({expected,covered,healthFailed,codeChanged:Boolean(lastAttemptSourceSha&&lastAttemptSourceSha!==sourceMainSha),runs,now:Date.parse(now)});
+ const decision=recoveryDecision({expected,covered,healthFailed:healthFailed||latestRunFailed(runs),codeChanged:Boolean(lastAttemptSourceSha&&lastAttemptSourceSha!==sourceMainSha),runs,now:Date.parse(now)});
  if(decision.dispatch)await dispatchObservation(fetch,repo,workflow,token);
  result.push({workflow,covered,healthFailed,sourceMainSha,...decision});
 }
