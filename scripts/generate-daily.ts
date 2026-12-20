@@ -34,7 +34,7 @@ let priorAttempt:{state?:string;consecutiveFailures?:number;lastSuccessfulAt?:st
 try{priorAttempt=JSON.parse(await readFile(new URL("provider-attempt.json",root),"utf8"))}catch{}
 const attemptHealth=(ok:boolean)=>{
  const expected=latestExpectedSession(generatedAt),open=nextOpenTimestamp(nextNyseSession(expected));
- return {lastHeartbeat:generatedAt,lastAttemptAt:generatedAt,
+ return {sourceMainSha,lastHeartbeat:generatedAt,lastAttemptAt:generatedAt,
   lastSuccessfulMarketDate:ok?expected:priorAttempt?.lastSuccessfulMarketDate??(priorAttempt?.state==="CURRENT"?priorSignal.dataDate??null:null),
   lastSuccessfulAt:ok?generatedAt:priorAttempt?.lastSuccessfulAt??(priorAttempt?.state==="CURRENT"?priorSignal.generatedAt??null:null),
   consecutiveFailures:ok?0:(priorAttempt?.consecutiveFailures??0)+1,
