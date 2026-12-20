@@ -4,12 +4,13 @@ import { PHASE5_FREEZES, summarizePhase5, updatePhase5LedgerSubset, type Phase5L
 import {dailyBarIsComplete} from "../lib/market-calendar.ts";
 
 const root=new URL("../github-pages/public/data/",import.meta.url);await mkdir(root,{recursive:true});
-const generatedAt=new Date().toISOString();
+let generatedAt=new Date().toISOString();
 let prior:Phase5Ledger;try{prior=JSON.parse(await readFile(new URL("phase-5-forward-ledger.json",root),"utf8")) as Phase5Ledger}catch(error){throw Error(`STATE-004: phase-5-forward-ledger.json missing/corrupt; refusing append-only reset (${error instanceof Error?error.message:String(error)})`)}if(prior.schemaVersion!==1||prior.appendOnly!==true)throw Error("STATE-005: Phase 5 ledger authority is invalid")
 const keepCompletedNyseBars=<T extends {date:string}>(rows:T[],now:string)=>rows.filter(r=>dailyBarIsComplete(r.date,now));
 
 try{
   const payload=await fetchPhase5ForwardData();
+  generatedAt=new Date().toISOString();
   const safe={...payload,series:Object.fromEntries(Object.entries(payload.series).map(([k,v])=>[k,keepCompletedNyseBars(v,generatedAt)]))};
   let ledger=prior;const systems:Record<string,{status:"success"|"failed";latestDate:string|null;errors:string[]}>= {};
   for(const freeze of PHASE5_FREEZES){

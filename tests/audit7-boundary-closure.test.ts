@@ -6,10 +6,11 @@ import {emptyLifecycleLedger} from "../lib/lifecycle-review.ts";
 import {emptyPhase5Ledger} from "../lib/phase5-forward.ts";
 import {DEFAULT_PRODUCTION_CONFIG,cancelDecision,transitionMode} from "../lib/production.ts";
 
-test("A7 D04 FC-01: early-close session remains conservatively closed until the normal 16:00/16:15 ET gates",()=>{
+test("A7 D04 FC-01: official early close permits completed data after grace; review stays at 16:00 ET",()=>{
   // 2027-11-26 is the Friday after Thanksgiving and is ordinarily a 13:00 ET early close.
-  // The control plane intentionally does not model that earlier close: it stays late, never early.
-  assert.equal(dailyBarIsComplete("2027-11-26","2027-11-26T18:30:00Z"),false,"13:30 ET must remain incomplete under the conservative Daily gate");
+  // Data readiness uses the verified core close plus grace; lifecycle review retains its existing later gate.
+  assert.equal(dailyBarIsComplete("2027-11-26","2027-11-26T18:14:59Z"),false,"official close plus 15-minute grace has not elapsed");
+  assert.equal(dailyBarIsComplete("2027-11-26","2027-11-26T18:15:00Z"),true,"verified NYSE 13:00 close plus unchanged 15-minute grace");
   assert.equal(nyseReviewBoundaryReached("2027-11-26","2027-11-26T18:30:00Z"),false,"13:30 ET must remain below the conservative review boundary");
   assert.equal(nyseReviewBoundaryReached("2027-11-26","2027-11-26T21:01:00Z"),true);
   assert.equal(dailyBarIsComplete("2027-11-26","2027-11-26T21:16:00Z"),true);

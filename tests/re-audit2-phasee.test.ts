@@ -62,10 +62,10 @@ test("Human Approval preflight is serialized and deploys persisted validated sta
   assert.match(approval,/state_sha: \$\{\{ needs\.persist\.outputs\.state_sha \}\}/);
 });
 
-test("only Daily Lifecycle and Phase5 retain schedules",()=>{
+test("only Daily Lifecycle Phase5 and the recovery watchdog retain schedules",()=>{
   const dir=".github/workflows";
   const scheduled=fs.readdirSync(dir).filter(x=>x.endsWith(".yml")).filter(x=>/\n\s*schedule:\s*\n/.test(read(`${dir}/${x}`))).sort();
-  assert.deepEqual(scheduled,["daily-signal.yml","lifecycle-review.yml","phase5-forward.yml"]);
+  assert.deepEqual(scheduled,["daily-signal.yml","forward-watchdog.yml","lifecycle-review.yml","phase5-forward.yml"]);
 });
 
 test("closed research workflows cannot create autonomous observations",()=>{
