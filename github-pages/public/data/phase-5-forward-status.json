@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:47:57.117Z",
+  "generatedAt": "2026-12-20T22:59:18.549Z",
   "status": "failed",
   "forwardStart": "2026-08-25",
   "latestDates": {
@@ -14,21 +14,21 @@
       "status": "failed",
       "latestDate": "2026-12-18",
       "errors": [
-        "VIX_CBOE_NETWORK_OR_TIMEOUT"
+        "VIX_CBOE_REDIRECT_REJECTED"
       ]
     },
     "SSO-SPBT-Scaled-v1.0": {
       "status": "failed",
       "latestDate": "2026-12-18",
       "errors": [
-        "VIX_CBOE_NETWORK_OR_TIMEOUT"
+        "VIX_CBOE_REDIRECT_REJECTED"
       ]
     },
     "QLD-VS13-Scaled-v1.0": {
       "status": "failed",
       "latestDate": "2026-12-18",
       "errors": [
-        "VIX_CBOE_NETWORK_OR_TIMEOUT"
+        "VIX_CBOE_REDIRECT_REJECTED"
       ]
     }
   },
@@ -167,10 +167,12 @@
     }
   ],
   "records": 246,
-  "buildVersion": "e435227bf2e6",
+  "buildVersion": "dc40b90488da",
+  "sourceMainSha": "dc40b90488da21499517ee2df462c043090387b1",
+  "triggerHeadSha": "e435227bf2e65f1254bedea4efbf486374e7d6b9",
   "errors": [
-    "UPRO-SPBT-v1.0: VIX_CBOE_NETWORK_OR_TIMEOUT",
-    "SSO-SPBT-Scaled-v1.0: VIX_CBOE_NETWORK_OR_TIMEOUT",
-    "QLD-VS13-Scaled-v1.0: VIX_CBOE_NETWORK_OR_TIMEOUT"
+    "UPRO-SPBT-v1.0: VIX_CBOE_REDIRECT_REJECTED",
+    "SSO-SPBT-Scaled-v1.0: VIX_CBOE_REDIRECT_REJECTED",
+    "QLD-VS13-Scaled-v1.0: VIX_CBOE_REDIRECT_REJECTED"
   ]
 }
