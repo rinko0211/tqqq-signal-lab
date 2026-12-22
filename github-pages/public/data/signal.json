@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:44:01.003Z",
+  "generatedAt": "2026-12-22T00:48:13.790Z",
   "dataDate": "2026-12-18",
   "source": "Nasdaq Historical + Cboe VIX History",
   "platformMode": "RESEARCH",
@@ -8,7 +8,7 @@
   "tqqqClose": 53.88,
   "strategy": "Volatility Shield 13%",
   "strategyVersion": "VS13-v1.0",
-  "state": "latest",
+  "state": "provider_pending",
   "signal": {
     "date": "2026-12-18",
     "score": 31,
@@ -32,7 +32,7 @@
       "atrPct": 2.9804321958009474,
       "vix": 17.39
     },
-    "executionDate": "2026-12-21"
+    "executionDate": "2026-12-22"
   },
   "suggestion": "0%を維持。売買なし。",
   "warnings": [
