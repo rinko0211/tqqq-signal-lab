@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "prospectiveOnly": true,
+  "entries": [
+    {
+      "marketDataDate": "2026-12-21",
+      "generatedAt": "2026-12-22T03:26:18.941Z",
+      "capturedAt": "2026-12-22T03:26:18.941Z",
+      "signalSha256": "46fb6451e86798e99d726d9fecd28e4eed7b84f17090ed6c3e26d79e5cc55a4b",
+      "statusSha256": "74987a2b0b434dec522acaffb39c11054337a7e81475b478d0f75314dde15325"
+    }
+  ]
+}

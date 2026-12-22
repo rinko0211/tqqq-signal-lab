@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-22T03:26:18.941Z",
+  "dataDate": "2026-12-21",
+  "source": "Nasdaq Historical + Cboe VIX History",
+  "platformMode": "RESEARCH",
+  "assetTicker": "TQQQ",
+  "assetClose": 54.19,
+  "tqqqClose": 54.19,
+  "strategy": "Volatility Shield 13%",
+  "strategyVersion": "VS13-v1.0",
+  "state": "latest",
+  "signal": {
+    "date": "2026-12-21",
+    "score": 39,
+    "components": {
+      "trend": 47,
+      "momentum": 42.341128622267405,
+      "volatility": 38.99309683045462,
+      "market": 25.665778789211
+    },
+    "regime": "レンジ",
+    "target": 0,
+    "previousTarget": 0,
+    "reason": "レンジ・総合39点のため0%を維持",
+    "nextChange": "総合70点以上が2日中1日かつ上昇レジーム",
+    "indicators": {
+      "sma50": 676.6673999999998,
+      "sma200": 687.5323000000001,
+      "rsi": 52.815013404825734,
+      "momentum63": -0.09294142830385577,
+      "realizedVol": 30.73914882611122,
+      "atrPct": 2.7254690634711825,
+      "vix": 17
+    },
+    "executionDate": "2026-12-22"
+  },
+  "suggestion": "0%を維持。売買なし。",
+  "warnings": [
+    "VIX: 他銘柄と一致しない2294営業日を除外しました",
+    "TQQQ・QQQ・SPYおよびPhase-1 cross-ticker候補はNasdaq HistoricalのClose/Lastを使用しています。配当再投資込みAdj Closeではないため、Buy & Hold比較は価格リターンです。",
+    "Phase 1ではQLD/SSO/ROM/USDを実ETF価格で追加し、Synthetic leveraged historyは使用しません。",
+    "USDとSOXLは異なる半導体指数を追跡するため、純粋な2x対3x倍率比較として扱いません。",
+    "VIXはCboe公式VIX Historyを使用しています。",
+    "外部データ取得時刻と各銘柄の最終日をデータ管理画面で確認してください。"
+  ]
+}
