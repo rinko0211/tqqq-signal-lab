@@ -1,36 +1,30 @@
 {
-  "generatedAt": "2026-12-24T02:57:24.312Z",
-  "status": "failed",
+  "generatedAt": "2026-12-24T07:43:15.062Z",
+  "status": "success",
   "forwardStart": "2026-08-25",
   "latestDates": {
     "UPRO": "2026-12-23",
     "SSO": "2026-12-23",
     "QLD": "2026-12-23",
-    "SPY": "2026-12-22",
-    "QQQ": "2026-12-22",
+    "SPY": "2026-12-23",
+    "QQQ": "2026-12-23",
     "VIX": "2026-12-23"
   },
   "systems": {
     "UPRO-SPBT-v1.0": {
-      "status": "failed",
+      "status": "success",
       "latestDate": "2026-12-23",
-      "errors": [
-        "Phase 5 prior anchor missing from provider dataset: UPRO-SPBT-v1.0 2026-12-23"
-      ]
+      "errors": []
     },
     "SSO-SPBT-Scaled-v1.0": {
-      "status": "failed",
+      "status": "success",
       "latestDate": "2026-12-23",
-      "errors": [
-        "Phase 5 prior anchor missing from provider dataset: SSO-SPBT-Scaled-v1.0 2026-12-23"
-      ]
+      "errors": []
     },
     "QLD-VS13-Scaled-v1.0": {
-      "status": "failed",
+      "status": "success",
       "latestDate": "2026-12-23",
-      "errors": [
-        "Phase 5 prior anchor missing from provider dataset: QLD-VS13-Scaled-v1.0 2026-12-23"
-      ]
+      "errors": []
     }
   },
   "summary": [
@@ -171,9 +165,5 @@
   "buildVersion": "ce874d27e72b",
   "sourceMainSha": "ce874d27e72b60e80d184a28088291145264f48e",
   "triggerHeadSha": "ce874d27e72b60e80d184a28088291145264f48e",
-  "errors": [
-    "UPRO-SPBT-v1.0: Phase 5 prior anchor missing from provider dataset: UPRO-SPBT-v1.0 2026-12-23",
-    "SSO-SPBT-Scaled-v1.0: Phase 5 prior anchor missing from provider dataset: SSO-SPBT-Scaled-v1.0 2026-12-23",
-    "QLD-VS13-Scaled-v1.0: Phase 5 prior anchor missing from provider dataset: QLD-VS13-Scaled-v1.0 2026-12-23"
-  ]
+  "errors": []
 }
