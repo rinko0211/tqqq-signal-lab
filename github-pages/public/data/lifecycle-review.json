@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-08-26T01:46:51.369Z",
-  "updatedAt": "2026-12-24T07:28:40.172Z",
+  "updatedAt": "2026-12-25T07:42:16.367Z",
   "appendOnly": true,
   "schedule": {
     "interim": "2027-02-25",
@@ -10,7 +10,7 @@
   },
   "events": [],
   "current": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-25",
     "stage": "ACCUMULATING",
     "systemDecision": "ACCUMULATING",
     "userAction": "NONE",
@@ -24,13 +24,13 @@
         "promotionSelectable": false,
         "promotionMerit": "INCUMBENT",
         "reasons": [
-          "Missing/invalid ratio 2.30% > 1%"
+          "Missing/invalid ratio 2.27% > 1%"
         ],
-        "observations": 85,
-        "liveObservations": 85,
-        "missingRatio": 0.022988505747126436,
+        "observations": 86,
+        "liveObservations": 86,
+        "missingRatio": 0.022727272727272728,
         "executions": 5,
-        "actionDaysPerYear": 14.823529411764705,
+        "actionDaysPerYear": 14.651162790697674,
         "regimes": 5,
         "regimeFamilies": [
           "NEUTRAL",
@@ -39,8 +39,8 @@
         ],
         "regimeCoverageOk": true,
         "totalReturn": -0.13297068661894507,
-        "sortino": -1.237931740199938,
-        "calmar": -1.203865747374998,
+        "sortino": -1.229903952777676,
+        "calmar": -1.1927922458532543,
         "maxDd": -0.2812005685115596,
         "historicalDd": -0.3816,
         "adverseDdFloor": -0.48160000000000003,
@@ -56,7 +56,6 @@
         "promotionSelectable": false,
         "promotionMerit": "MIXED",
         "reasons": [
-          "Phase 5 UPRO-SPBT-v1.0 status is stale/failed",
           "Missing/invalid ratio 3.53% > 1%",
           "Candidate and incumbent trade off at least one clean common-period Pareto dimension; human judgment is required"
         ],
@@ -90,7 +89,6 @@
         "promotionSelectable": false,
         "promotionMerit": "MIXED",
         "reasons": [
-          "Phase 5 SSO-SPBT-Scaled-v1.0 status is stale/failed",
           "Missing/invalid ratio 2.35% > 1%",
           "Candidate and incumbent trade off at least one clean common-period Pareto dimension; human judgment is required"
         ],
@@ -124,7 +122,6 @@
         "promotionSelectable": false,
         "promotionMerit": "MIXED",
         "reasons": [
-          "Phase 5 QLD-VS13-Scaled-v1.0 status is stale/failed",
           "Missing/invalid ratio 2.35% > 1%",
           "Candidate and incumbent trade off at least one clean common-period Pareto dimension; human judgment is required"
         ],
