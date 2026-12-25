@@ -1,5 +1,5 @@
 {
-  "attemptedAt": "2026-12-24T21:39:49.041Z",
+  "attemptedAt": "2026-12-25T01:56:33.352Z",
   "state": "PROVIDER_PENDING",
   "source": "Nasdaq Historical + Cboe VIX History",
   "priorDataDate": "2026-12-23",
@@ -17,12 +17,12 @@
   "message": "EXTERNAL DATA PENDING：公式データ提供元の共通日足は2026-12-23までです。再取得を継続し、現在シグナルは使用しないでください。",
   "errors": [],
   "sourceMainSha": "ce874d27e72b60e80d184a28088291145264f48e",
-  "lastHeartbeat": "2026-12-24T21:39:49.041Z",
-  "lastAttemptAt": "2026-12-24T21:39:49.041Z",
+  "lastHeartbeat": "2026-12-25T01:56:33.352Z",
+  "lastAttemptAt": "2026-12-25T01:56:33.352Z",
   "lastSuccessfulMarketDate": "2026-12-23",
   "lastSuccessfulAt": "2026-12-24T02:51:10.333Z",
-  "consecutiveFailures": 2,
+  "consecutiveFailures": 3,
   "expectedCompletedSession": "2026-12-24",
   "nextOpenAt": "2026-12-28T14:30:00.000Z",
-  "secondsToNextOpen": 319810.959
+  "secondsToNextOpen": 304406.648
 }

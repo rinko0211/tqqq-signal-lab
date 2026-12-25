@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "mode": "OPS_STATE_AUTHORITATIVE",
   "authoritative": true,
-  "writer": "phase5-forward",
+  "writer": "daily-signal",
   "sourceMainSha": "ce874d27e72b60e80d184a28088291145264f48e",
-  "baseOpsStateSha": "6597b3bdcdec94547f665e2d443ee7cb598f3735",
-  "dataTreeSha256": "60c6f82c41463bf89b2fb741382491a7186dd5b7c2db3f6512bd024171a7f355",
-  "generatedAt": "2026-12-24T21:43:23.313883Z"
+  "baseOpsStateSha": "6ce07164f9e2b964c6433217eddeb31f7b7de803",
+  "dataTreeSha256": "86ef6198d6c2a276f5d1bca64d14fdad4999c1326504a6453b6dd6b5f4e272ef",
+  "generatedAt": "2026-12-25T01:57:26.850433Z"
 }
