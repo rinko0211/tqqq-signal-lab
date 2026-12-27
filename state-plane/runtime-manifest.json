@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "mode": "OPS_STATE_AUTHORITATIVE",
   "authoritative": true,
-  "writer": "phase5-forward",
+  "writer": "lifecycle-review",
   "sourceMainSha": "ce874d27e72b60e80d184a28088291145264f48e",
-  "baseOpsStateSha": "895f4eaf0d1860dbba950e33cdbd103d1a80890a",
-  "dataTreeSha256": "551a0f96dc770d3eb651ef52b368718d1de5d48eb2709e3e3aacc860a14d8d8f",
-  "generatedAt": "2026-12-26T18:01:47.890150Z"
+  "baseOpsStateSha": "aba671bc499a68408dc54e4a1e92fc71e825a115",
+  "dataTreeSha256": "fee8a82cc442a7375d7bb495891da78b97d011b85cfeff8476bbcc5286b9b387",
+  "generatedAt": "2026-12-27T07:18:37.898996Z"
 }
