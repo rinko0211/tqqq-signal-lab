@@ -27,6 +27,7 @@ export function ForwardPeriodEvaluation({tqqq,phase5,gold,risk}:Props){
   </tbody></table></div>
   <p className="note">年率換算変動は隣接する有効な終値差が{MIN_VOL_RETURNS}本未満なら保留。CAGR・Sharpe等の正式評価は短期観測では保留。既存の素の台帳集計は上表とは異なり、欠測・遅延を含むモデル参考値です。</p>
   <h4>Gold50：価格モデルの区間別評価</h4>
+  {risk.ok&&risk.status?.state==="CHECK_DATA"&&gs.length>0?<p className="warningNote">価格更新待ち。比較に使う価格記録は最終評価日（{risk.status.lastMarketDate}）までです。</p>:null}
   {gs.length?<div className="table unifiedTable"><table><thead><tr><th>独立評価区間</th><th>日数</th><th>区間損益（開始100）</th><th>区間Max DD</th><th>モデル注文脚数</th></tr></thead><tbody>{gs.map(s=><tr key={s.from}><td>{s.from}〜{s.to}</td><td>{s.count}</td><td>{pct(s.modelReturn)}</td><td>{pct(s.maxDd)}</td><td>{s.orders}</td></tr>)}</tbody></table></div>:<p>価格評価待ち：{risk.reason??"未観測"}</p>}
   <p className="note">価格モデルは{risk.ok?risk.rows.length:0}日・{gs.length}区間。各区間は欠測後に100から再開するため通算損益・通算DDは未確定。異なる区間を連結しません。</p>
   <h4>共通期間：比較グループを選択</h4>
