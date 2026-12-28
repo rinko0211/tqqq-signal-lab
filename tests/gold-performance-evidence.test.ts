@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {parseGoldForwardEvidence} from "../lib/gold-forward-evidence.ts";
-import {parseGoldModelEvidence,GOLD_PERFORMANCE_START} from "../lib/gold-performance-evidence.ts";
+import {latestValidatedGoldModel,parseGoldModelEvidence,GOLD_PERFORMANCE_START} from "../lib/gold-performance-evidence.ts";
 
 const H40="a".repeat(40),H64="b".repeat(64);
 const W={TQQQ:1,GLD:0,CASH:0};
@@ -79,4 +79,15 @@ test("Gold50 signal view remains valid when valuation files cannot load",()=>{
  assert.match(board,/setGold\(ev\)/);
  assert.match(board,/setGoldRisk/);
  assert.match(board,/modelReturn:null,maxDd:null,modelOrders:null/);
+});
+
+test("A blocked update retains a corroborated historical Gold50 mark, never an invalid mark",()=>{
+ const r=perfRow(), st={...modelStatus(r),state:"CHECK_DATA",attempt:"BLOCKED",reasonCode:"VALUATION_SESSION_STALE"};
+ const valid=parseGoldModelEvidence(st,JSON.stringify(r),signal());
+ assert.equal(valid.ok,true);
+ assert.equal(valid.status?.state,"CHECK_DATA");
+ assert.equal(latestValidatedGoldModel(valid)?.marketDataDate,"2026-10-14");
+ assert.equal(latestValidatedGoldModel(valid)?.maxDd,-.005);
+ const corrupt=parseGoldModelEvidence({...st,recordCount:2},JSON.stringify(r),signal());
+ assert.equal(latestValidatedGoldModel(corrupt),null);
 });

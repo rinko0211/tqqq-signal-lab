@@ -79,3 +79,11 @@ export function parseGoldModelEvidence(statusValue:unknown,ledgerText:string,sig
   return{ok:true,reason:null,status:st,rows};
  }catch{return failed("Gold50 DDの形式が不正です")}
 }
+
+/** Historical model marks remain displayable when the latest provider attempt
+ * is blocked, provided the fetched ledger and its status still corroborate. */
+export function latestValidatedGoldModel(evidence: GoldModelEvidence): GoldModelValue | null {
+  const state = evidence.status?.state;
+  if (!evidence.ok || (state !== "ACCUMULATING" && state !== "CHECK_DATA")) return null;
+  return evidence.rows.at(-1) ?? null;
+}
