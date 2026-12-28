@@ -4,7 +4,7 @@ import type {ForwardLedger} from "../lib/forward";
 import type {Phase5Ledger} from "../lib/phase5-forward";
 import type {GoldEvidence} from "../lib/gold-forward-evidence";
 import type {GoldModelEvidence} from "../lib/gold-performance-evidence";
-import {HISTORICAL_REFERENCE} from "../lib/forward-historical-reference";
+import {HISTORICAL_REFERENCE,HISTORICAL_REFERENCE_PERIOD} from "../lib/forward-historical-reference";
 import {BENCHMARK_ID,GOLD_ID,MIN_VOL_RETURNS,commonMetrics,evaluationSeries,goldSegmentSummaries,individualMetrics,splitCommon} from "../lib/forward-period-evaluation";
 const pct=(n:number|null|undefined)=>n==null?"—":(100*n).toFixed(2)+"%";
 type Props={tqqq:ForwardLedger|null;phase5:Phase5Ledger|null;gold:GoldEvidence;risk:GoldModelEvidence};
@@ -44,7 +44,7 @@ export function ForwardPeriodEvaluation({tqqq,phase5,gold,risk}:Props){
   {group.map(s=>{const m=commonMetrics(s,common);return <tr key={s.id}><td>{s.id}</td><td>{m?.finalIndex.toFixed(2)??"—"}</td><td>{pct(m?.return)}</td><td>{pct(m?.dd)}</td><td>{pct(m?.vol)}</td><td>{m?.orders??"—"}</td><td>{m?.allocation.map(pct).join(" / ")??"—"}</td></tr>})}</tbody></table></div></>:<p className="warningNote">選択した全系列で2日以上の真正・期限内連続記録が揃っていません。欠測を補完せず評価を保留します。</p>}
   <p className="note">Gold50は前日確定目標、他系列は当日確定目標。注文脚数の定義も異なります。Gold50に未観測区間があるため、全期間の正式順位は引き続き未確定です。</p>
   <h4>Historical参考値（Forwardと別計算）</h4>
-  <p className="note">2017-12-29〜2026-12-24、実ETFの価格リターン（配当・税・為替なし）、8bp、終値判定・翌寄付。VS13系は凍結シグナルを既存エンジンで再計算し、保有数量を日々時価評価した独立モデル。短期Forwardと合算しません。回復期間は取引日・期末未回復を含む参考最大水面下期間です。</p>
+  <p className="note">{HISTORICAL_REFERENCE_PERIOD.from}〜{HISTORICAL_REFERENCE_PERIOD.to}の共通期間。終値判定・翌営業日始値・8bp／脚・USD。GLDは配当調整を照合し、他のETFは価格リターンです。2026-04-20のGLD・SSOに不完全足があるため共通期間を前営業日で区切りました。税・為替・既存Forwardの観測データは含みません。水面下日数は未回復期間を含む連続取引日です。</p>
   <div className="table unifiedTable"><table><thead><tr><th>Version</th><th>CAGR</th><th>Max DD</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>最大水面下日数</th><th>2020急落</th><th>2022年</th></tr></thead><tbody>{all.map(s=>{const h=HISTORICAL_REFERENCE.find(v=>v.id===s.id);return <tr key={s.id}><td>{s.id}</td>{h?<><td>{pct(h.cagr)}</td><td>{pct(h.dd)}</td><td>{h.sharpe.toFixed(2)}</td><td>{h.sortino.toFixed(2)}</td><td>{h.calmar.toFixed(2)}</td><td>{h.recovery_sessions}</td><td>{pct(h.crash2020)}</td><td>{pct(h.y2022)}</td></>:<td colSpan={8}>独立再現に必要な原価格未取得・評価保留</td>}</tr>})}</tbody></table></div>
  </section>
 }
