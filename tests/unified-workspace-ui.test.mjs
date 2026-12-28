@@ -83,7 +83,9 @@ test("all nine Forward scorecard rows show signal observations independently fro
  assert.match(summary,/modelObservations:number\|null/);
  assert.match(summary,/modelObservations:records\.length\?s\.observations:null/);
  assert.match(summary,/modelObservations:records\.length\?s\.liveObservations:null/);
- assert.match(summary,/modelObservations:goldRisk\.ok\?goldRisk\.rows\.length:null/);
+ assert.match(summary,/modelObservations:validatedRisk\?latestSegment\?\.count\?\?null:null/);
+ assert.match(summary,/最新リセット区間/);
+ assert.match(summary,/価格記録全体は/);
  assert.match(summary,/<th>損益評価<\/th>/);
  assert.match(summary,/r\.modelObservations===null\?"—"/);
  assert.match(summary,/const hasModelDd=rows\.filter/);
