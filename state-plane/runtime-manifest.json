@@ -3,8 +3,8 @@
   "mode": "OPS_STATE_AUTHORITATIVE",
   "authoritative": true,
   "writer": "phase5-forward",
-  "sourceMainSha": "df29889922513f54d2c58f1d522491370406fc92",
-  "baseOpsStateSha": "ee39eb9aafc101c979912f6ac398668dab02dd48",
-  "dataTreeSha256": "8074f46070b9fb07ea203495eae1e6c3978f010b6e7c13009ed070557dcacd92",
-  "generatedAt": "2026-12-29T08:50:54.938126Z"
+  "sourceMainSha": "c9f9c065c9a2be12518c68c1c520da134ffa0546",
+  "baseOpsStateSha": "cbab80d7d7645bbfbca6c714dba7548f2d5f907a",
+  "dataTreeSha256": "1154b87611e5ad1f90ed83cc21aacb5d43a433f4cf4dd0be8e193eaba42052ad",
+  "generatedAt": "2026-12-29T18:19:07.460826Z"
 }

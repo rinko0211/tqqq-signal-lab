@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:50:53.724Z",
+  "generatedAt": "2026-12-29T18:19:06.245Z",
   "status": "success",
   "forwardStart": "2026-08-25",
   "latestDates": {
@@ -162,8 +162,8 @@
     }
   ],
   "records": 261,
-  "buildVersion": "df2988992251",
-  "sourceMainSha": "df29889922513f54d2c58f1d522491370406fc92",
-  "triggerHeadSha": "df29889922513f54d2c58f1d522491370406fc92",
+  "buildVersion": "c9f9c065c9a2",
+  "sourceMainSha": "c9f9c065c9a2be12518c68c1c520da134ffa0546",
+  "triggerHeadSha": "c9f9c065c9a2be12518c68c1c520da134ffa0546",
   "errors": []
 }
