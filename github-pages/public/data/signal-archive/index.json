@@ -29,6 +29,13 @@
       "capturedAt": "2026-12-25T02:41:56.822Z",
       "signalSha256": "0d1ed911e1898ec218a45941396c692ab0f1b7bd3ec30d7a6346264cd2fbdd8d",
       "statusSha256": "122f428bba4783bad9168bf9b2f50bfe7a28956fdc68a7c37fbb6989b683f37a"
+    },
+    {
+      "marketDataDate": "2026-12-28",
+      "generatedAt": "2026-12-29T03:03:02.071Z",
+      "capturedAt": "2026-12-29T03:03:02.071Z",
+      "signalSha256": "d608655255be353e80996dd96bad5d07534ec5e0982bcb61498999a3bccbd67c",
+      "statusSha256": "a5086a75a7fb23888682c56d2a7b5eb89bad392428cf51ca155b85679f75c9e1"
     }
   ]
 }

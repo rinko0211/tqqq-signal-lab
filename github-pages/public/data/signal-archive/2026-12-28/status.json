@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-29T03:03:02.071Z",
+  "actionRunId": "52437806996",
+  "actionStatus": "success",
+  "marketDataDate": "2026-12-28",
+  "signalDate": "2026-12-28",
+  "lastForwardRecord": "2026-12-28",
+  "forwardRecords": 445,
+  "forwardPersistent": true,
+  "buildVersion": "520e8d682011",
+  "sourceMainSha": "520e8d682011310e64f1b4649ecb2ff36e81c3bb",
+  "triggerHeadSha": "520e8d682011310e64f1b4649ecb2ff36e81c3bb",
+  "dataSource": "Nasdaq Historical + Cboe VIX History",
+  "jsonValid": true,
+  "pwaExpected": true,
+  "paperHistoryValid": true,
+  "state": "latest",
+  "catchup": {
+    "priorDataDate": "2026-12-24",
+    "processedDates": [
+      "2026-12-28"
+    ],
+    "observationOnlyDates": [],
+    "displayedSignalDate": "2026-12-28"
+  },
+  "message": "最新データでSignal・Forward台帳を生成済み",
+  "errors": []
+}
