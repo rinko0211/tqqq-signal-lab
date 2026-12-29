@@ -19,9 +19,11 @@ including distributions and splits. The append API accepts already-validated
 candidate records and local storage needs a filesystem with atomic hard
 links and directory sync.
 
+An independent 2,085-session historical replay subsequently verified the opening-price model on the common 2017-12-29 to 2026-04-17 interval. Defensive CAGR was 28.72% and max drawdown was -37.70%, versus 24.14% and -37.92% for VS13. Shannon CAGR was 23.76% with -49.32% max drawdown. Two unvalidated 2026-04-20 bars limited the continuous reference period. Historical results do not satisfy admission requirements for prospective data.
+
 Acceptance fixtures are synthetic and do not establish live returns or
 source quality. Outstanding deployment dependencies are independently
-verified opening histories for the defensive universe, evidence-bearing
+verified daily open/close/adjustment delivery, evidence-bearing
 prospective input adapters, candidate runner and state lifecycle, no
 interference with the ongoing existing cohort exercise, and the first
 genuine post-activation observation. Existing workflow and ledger files

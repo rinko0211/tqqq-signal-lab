@@ -5,7 +5,7 @@ import {summarizePhase5,type Phase5Ledger} from "../lib/phase5-forward";
 import {GOLD_DATA_BASE,parseGoldForwardEvidence,type GoldEvidence} from "../lib/gold-forward-evidence";
 import {goldSegmentSummaries} from "../lib/forward-period-evaluation";
 import {ForwardPeriodEvaluation} from "./forward-period-evaluation";
-import {parseGoldModelEvidence,type GoldModelEvidence} from "../lib/gold-performance-evidence";
+import {latestValidatedGoldModel,parseGoldModelEvidence,type GoldModelEvidence} from "../lib/gold-performance-evidence";
 
 type Source="VS13系"|"Native/比較"|"Gold50";
 type UnifiedRow={
@@ -97,8 +97,8 @@ export function UnifiedForwardBoard({tqqq,phase5,compact=false}:Props){
     evidence:s.evidence,dataState:s.status==="DATA_REVIEW_REQUIRED"?"要確認":s.missing>0?"欠測あり":"記録正常"});
   }
   const last=gold.rows.at(-1);
-  const validatedRisk=goldRisk.ok&&goldRisk.status?.state==="ACCUMULATING"&&goldRisk.rows.length>0;
-  const latestRisk=goldRisk.rows.at(-1);
+  const latestRisk=latestValidatedGoldModel(goldRisk);
+  const validatedRisk=latestRisk!==null;
   const latestSegment=goldSegmentSummaries(goldRisk).at(-1);
   const riskFields=validatedRisk&&latestRisk&&latestSegment?{modelReturn:latestRisk.index/100-1,maxDd:latestRisk.maxDd,
    modelOrders:latestSegment.orders}:
@@ -148,7 +148,7 @@ export function UnifiedForwardBoard({tqqq,phase5,compact=false}:Props){
    </tr>)}
   </tbody></table></div>
   {goldUnavailable&&!goldLoading?<p className="warningNote">Gold50公開台帳は現在「確認要」です。古い金配分を新規の売買判断に使わないでください。{gold.reason??gold.status?.reasonCode}</p>:null}
-  {goldRisk.ok&&goldRisk.status?.state==="ACCUMULATING"&&goldRisk.rows.length>0?<p className="note">Gold50のモデル損益・DDは最新リセット区間の<strong>参考値</strong>（価格記録全体は{goldRisk.status.startDate}以降{goldRisk.rows.length}日・最新{goldRisk.status.lastMarketDate}）。開始前の10月12〜13日の配分記録には後付けで価格成績を計算していません。TQQQ既存Forwardとは計測開始日が異なり、直接ランキングには使用できません。</p>:<p className="note">Gold50の損益・DDは2026-10-14開始の参考モデルの有効評価待ちです（未確認なら「—」）。{goldRisk.status?.state==="CHECK_DATA"?"価格検証が停止中："+goldRisk.status.reasonCode:""}。不明な期間を補完してゼロDDにはしません。</p>}
+  {latestValidatedGoldModel(goldRisk)?<p className="note">Gold50のモデル損益・DDは最新リセット区間の<strong>参考値</strong>（価格記録全体は{goldRisk.status?.startDate}以降{goldRisk.rows.length}日・最終評価日{goldRisk.status?.lastMarketDate}）。{goldRisk.status?.state==="CHECK_DATA"?`価格更新待ち（${goldRisk.status.reasonCode??"データ確認"}）。表示値は最終評価日までです。`:""}開始前の10月12〜13日の配分記録には後付けで価格成績を計算していません。TQQQ既存Forwardとは計測開始日が異なり、直接ランキングには使用できません。</p>:<p className="note">Gold50の損益・DDは2026-10-14開始の参考モデルの有効評価待ちです（未確認なら「—」）。{goldRisk.reason??goldRisk.status?.reasonCode??""}。不明な期間を補完してゼロDDにはしません。</p>}
   <p className="note">**統一表示 ≠ 同条件の収益順位**。TQQQ/他ETFは為替・税・実口座費用を含まない仮想モデル。Gold50の今後の値は翌営業日寄付時点で凍結配分を研究上執行した分割可能株数・想定費用8bpの補助モデルで、実約定ではありません。実際の手動発注30〜40回/年の達成可否は、モデル約定数だけでは確定しません。</p>
   {!compact?<p className="note">同じ期間の参考評価は以下で確認できます。正式な横断ランキングは未実施です。過去ソークC10/10は長期Forwardに算入しません。Native研究の追加パラメータ探索は既存の研究詳細に保存されており、新規Forward系列として数えません。</p>:null}
   {!compact?<ForwardPeriodEvaluation tqqq={tqqq} phase5={phase5} gold={gold} risk={goldRisk}/>:null}
