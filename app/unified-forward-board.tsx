@@ -5,6 +5,7 @@ import {summarizePhase5,type Phase5Ledger} from "../lib/phase5-forward";
 import {GOLD_DATA_BASE,parseGoldForwardEvidence,type GoldEvidence} from "../lib/gold-forward-evidence";
 import {goldSegmentSummaries} from "../lib/forward-period-evaluation";
 import {ForwardPeriodEvaluation} from "./forward-period-evaluation";
+import {DEFENSIVE_CANDIDATE,SHANNON_FREEZE} from "../lib/shadow-candidate-rules";
 import {latestValidatedGoldModel,parseGoldModelEvidence,type GoldModelEvidence} from "../lib/gold-performance-evidence";
 
 type Source="VS13系"|"Native/比較"|"Gold50";
@@ -151,6 +152,23 @@ export function UnifiedForwardBoard({tqqq,phase5,compact=false}:Props){
   {latestValidatedGoldModel(goldRisk)?<p className="note">Gold50のモデル損益・DDは最新リセット区間の<strong>参考値</strong>（価格記録全体は{goldRisk.status?.startDate}以降{goldRisk.rows.length}日・最終評価日{goldRisk.status?.lastMarketDate}）。{goldRisk.status?.state==="CHECK_DATA"?`価格更新待ち（${goldRisk.status.reasonCode??"データ確認"}）。表示値は最終評価日までです。`:""}開始前の10月12〜13日の配分記録には後付けで価格成績を計算していません。TQQQ既存Forwardとは計測開始日が異なり、直接ランキングには使用できません。</p>:<p className="note">Gold50の損益・DDは2026-10-14開始の参考モデルの有効評価待ちです（未確認なら「—」）。{goldRisk.reason??goldRisk.status?.reasonCode??""}。不明な期間を補完してゼロDDにはしません。</p>}
   <p className="note">**統一表示 ≠ 同条件の収益順位**。TQQQ/他ETFは為替・税・実口座費用を含まない仮想モデル。Gold50の今後の値は翌営業日寄付時点で凍結配分を研究上執行した分割可能株数・想定費用8bpの補助モデルで、実約定ではありません。実際の手動発注30〜40回/年の達成可否は、モデル約定数だけでは確定しません。</p>
   {!compact?<p className="note">同じ期間の参考評価は以下で確認できます。正式な横断ランキングは未実施です。過去ソークC10/10は長期Forwardに算入しません。Native研究の追加パラメータ探索は既存の研究詳細に保存されており、新規Forward系列として数えません。</p>:null}
+  {!compact?<section className="panel" aria-labelledby="pending-shadow-heading">
+   <h2 id="pending-shadow-heading">Shadow候補・観測開始前</h2>
+   <div className="table"><table>
+    <thead><tr><th scope="col">系列</th><th scope="col">有効観測</th><th scope="col">戦略ルール</th></tr></thead>
+    <tbody>
+     <tr>
+      <th scope="row">Defensive Rotation</th><td>0日</td>
+      <td>VS13のTQQQ配分がゼロのときのみ、{DEFENSIVE_CANDIDATE.assets.join(" / ")}から防御資産を選択。適格資産がなければ現金。</td>
+     </tr>
+     <tr>
+      <th scope="row">Shannon Adaptive</th><td>0日</td>
+      <td>TQQQの比率が{SHANNON_FREEZE.lower*100}〜{SHANNON_FREEZE.upper*100}%の範囲を外れた場合に{SHANNON_FREEZE.target*100}%へ戻す。</td>
+     </tr>
+    </tbody>
+   </table></div>
+   <p className="note">日次データ・企業行動の照合、独立台帳、定期実行を確認後に観測を開始します。損益・最大DDは評価待ちです。</p>
+  </section>:null}
   {!compact?<ForwardPeriodEvaluation tqqq={tqqq} phase5={phase5} gold={gold} risk={goldRisk}/>:null}
  </section>;
 }
