@@ -27,4 +27,4 @@ verified daily open/close/adjustment delivery, evidence-bearing
 prospective input adapters, candidate runner and state lifecycle, no
 interference with the ongoing existing cohort exercise, and the first
 genuine post-activation observation. Existing workflow and ledger files
-are outside this change. This remains a research draft.
+are outside this change. The candidate research modules can be merged independently of deployment. Both series remain disabled until all operational admission checks pass.
