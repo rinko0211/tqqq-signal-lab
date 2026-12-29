@@ -100,3 +100,13 @@ test("common risk status does not certify Gold50's distinct or shorter indicativ
  assert.match(summary,/正式な横断ランキング/);
  assert.match(summary,/未実施/);
 });
+
+test("full Forward distinguishes research candidates awaiting first observation from the nine-series scorecard",()=>{
+ const pending=summary.match(/\{!compact\?<section className="panel" aria-labelledby="pending-shadow-heading">([\s\S]*?)<\/section>:null\}/);
+ assert.ok(pending);
+ assert.match(pending[1],/Shadow候補・観測開始前/);
+ assert.match(pending[1],/Defensive Rotation<\/th><td>0日<\/td>/);
+ assert.match(pending[1],/Shannon Adaptive<\/th><td>0日<\/td>/);
+ assert.match(pending[1],/損益・最大DDは評価待ち/);
+ assert.doesNotMatch(summary.split("const rows=useMemo(")[1].split("const [selection")[0],/DEFENSIVE_CANDIDATE|SHANNON_FREEZE/);
+});
