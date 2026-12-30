@@ -1,8 +1,8 @@
 {
-  "attemptedAt": "2026-12-30T08:00:47.640Z",
-  "state": "CURRENT",
+  "attemptedAt": "2026-12-30T22:16:07.595Z",
+  "state": "PROVIDER_PENDING",
   "source": "Nasdaq Historical + Cboe VIX History",
-  "priorDataDate": "2026-12-28",
+  "priorDataDate": "2026-12-29",
   "commonDataDate": "2026-12-29",
   "latestDates": {
     "TQQQ": "2026-12-29",
@@ -10,21 +10,19 @@
     "SPY": "2026-12-29",
     "VIX": "2026-12-29"
   },
-  "missingCompletedSessions": 0,
-  "catchupDates": [
-    "2026-12-29"
-  ],
+  "missingCompletedSessions": 1,
+  "catchupDates": [],
   "observationOnlyDates": [],
   "displayedSignalDate": "2026-12-29",
-  "message": "公式データは2026-12-29まで揃っています。",
+  "message": "EXTERNAL DATA PENDING：公式データ提供元の共通日足は2026-12-29までです。再取得を継続し、現在シグナルは使用しないでください。",
   "errors": [],
   "sourceMainSha": "c9f9c065c9a2be12518c68c1c520da134ffa0546",
-  "lastHeartbeat": "2026-12-30T08:00:47.640Z",
-  "lastAttemptAt": "2026-12-30T08:00:47.640Z",
+  "lastHeartbeat": "2026-12-30T22:16:07.595Z",
+  "lastAttemptAt": "2026-12-30T22:16:07.595Z",
   "lastSuccessfulMarketDate": "2026-12-29",
   "lastSuccessfulAt": "2026-12-30T08:00:47.640Z",
-  "consecutiveFailures": 0,
-  "expectedCompletedSession": "2026-12-29",
-  "nextOpenAt": "2026-12-30T14:30:00.000Z",
-  "secondsToNextOpen": 23352.36
+  "consecutiveFailures": 1,
+  "expectedCompletedSession": "2026-12-30",
+  "nextOpenAt": "2026-12-31T14:30:00.000Z",
+  "secondsToNextOpen": 58432.405
 }
