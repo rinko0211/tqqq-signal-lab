@@ -1,17 +1,8 @@
 {
   "source": "Nasdaq Historical + Cboe VIX History",
-  "retrievedAt": "2026-12-30T00:49:08.946Z",
+  "retrievedAt": "2026-12-30T02:53:51.267Z",
   "series": {
     "TQQQ": [
-      {
-        "date": "2016-12-28",
-        "open": 2.8258,
-        "high": 2.8348,
-        "low": 2.7377,
-        "close": 2.7437,
-        "adjClose": 2.7437,
-        "volume": 91205906
-      },
       {
         "date": "2016-12-29",
         "open": 2.7423,
@@ -22619,18 +22610,18 @@
         "close": 54.01,
         "adjClose": 54.01,
         "volume": 54840520
+      },
+      {
+        "date": "2026-12-29",
+        "open": 53.45,
+        "high": 54.125,
+        "low": 52.68,
+        "close": 53.01,
+        "adjClose": 53.01,
+        "volume": 52929700
       }
     ],
     "QQQ": [
-      {
-        "date": "2016-12-28",
-        "open": 121.06,
-        "high": 121.19,
-        "low": 119.795,
-        "close": 119.88,
-        "adjClose": 119.88,
-        "volume": 17957390
-      },
       {
         "date": "2016-12-29",
         "open": 119.86,
@@ -45238,6 +45229,15 @@
         "close": 678.67,
         "adjClose": 678.67,
         "volume": 28278660
+      },
+      {
+        "date": "2026-12-29",
+        "open": 676.47,
+        "high": 679.33,
+        "low": 673.295,
+        "close": 674.72,
+        "adjClose": 674.72,
+        "volume": 25089760
       }
     ],
     "SPY": [
@@ -111157,6 +111157,15 @@
         "low": 15.42,
         "close": 15.43,
         "adjClose": 15.43,
+        "volume": 0
+      },
+      {
+        "date": "2026-12-29",
+        "open": 15.55,
+        "high": 16.06,
+        "low": 15.41,
+        "close": 15.55,
+        "adjClose": 15.55,
         "volume": 0
       }
     ]
