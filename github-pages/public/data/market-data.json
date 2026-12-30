@@ -1,6 +1,6 @@
 {
   "source": "Nasdaq Historical + Cboe VIX History",
-  "retrievedAt": "2026-12-30T02:53:51.267Z",
+  "retrievedAt": "2026-12-30T08:00:47.640Z",
   "series": {
     "TQQQ": [
       {
@@ -45242,15 +45242,6 @@
     ],
     "SPY": [
       {
-        "date": "2016-12-28",
-        "open": 226.57,
-        "high": 226.59,
-        "low": 224.27,
-        "close": 224.4,
-        "adjClose": 224.4,
-        "volume": 64009720
-      },
-      {
         "date": "2016-12-29",
         "open": 224.48,
         "high": 224.89,
@@ -67857,6 +67848,15 @@
         "close": 738.58,
         "adjClose": 738.58,
         "volume": 38207520
+      },
+      {
+        "date": "2026-12-29",
+        "open": 737.67,
+        "high": 738.67,
+        "low": 734.55,
+        "close": 736.27,
+        "adjClose": 736.27,
+        "volume": 32744880
       }
     ],
     "VIX": [
