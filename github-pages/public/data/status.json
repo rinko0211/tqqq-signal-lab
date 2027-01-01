@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2027-01-01T00:48:24.650Z",
-  "actionRunId": "53064547043",
+  "generatedAt": "2027-01-01T03:00:01.849Z",
+  "actionRunId": "53079234373",
   "actionStatus": "success",
-  "marketDataDate": "2026-12-30",
-  "signalDate": "2026-12-30",
-  "lastForwardRecord": "2026-12-30",
-  "forwardRecords": 455,
+  "marketDataDate": "2026-12-31",
+  "signalDate": "2026-12-31",
+  "lastForwardRecord": "2026-12-31",
+  "forwardRecords": 460,
   "forwardPersistent": true,
   "buildVersion": "c9f9c065c9a2",
   "sourceMainSha": "c9f9c065c9a2be12518c68c1c520da134ffa0546",
@@ -14,13 +14,15 @@
   "jsonValid": true,
   "pwaExpected": true,
   "paperHistoryValid": true,
-  "state": "provider_pending",
+  "state": "latest",
   "catchup": {
     "priorDataDate": "2026-12-30",
-    "processedDates": [],
+    "processedDates": [
+      "2026-12-31"
+    ],
     "observationOnlyDates": [],
-    "displayedSignalDate": "2026-12-30"
+    "displayedSignalDate": "2026-12-31"
   },
-  "message": "EXTERNAL DATA PENDING：公式データ提供元の共通日足は2026-12-30までです。再取得を継続し、現在シグナルは使用しないでください。",
+  "message": "最新データでSignal・Forward台帳を生成済み",
   "errors": []
 }
